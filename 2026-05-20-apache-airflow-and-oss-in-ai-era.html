@@ -4,7 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apache Airflow in the AI Era</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet">
 <style>
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -196,7 +215,8 @@
     background: #f8f9fc; border: 1px solid #e8eaf0;
     border-radius: 10px; padding: 24px 24px;
   }
-  .foundation-card .fc-icon { font-size: 28px; margin-bottom: 12px; }
+  .foundation-card .fc-icon { font-size: 28px; margin-bottom: 12px; color: #017CEE; line-height: 1; }
+  .foundation-card .fc-icon .material-symbols-outlined { font-size: 32px; font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 32; }
   .foundation-card h3 {
     font-size: 19px; font-weight: 700; color: #0d1b2a;
     margin: 0 0 10px 0; text-transform: none; letter-spacing: 0;
@@ -544,17 +564,17 @@
   </div>
   <div class="foundation-grid">
     <div class="foundation-card">
-      <div class="fc-icon">⚡</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">bolt</span></div>
       <h3>Models are commodities</h3>
       <p>Swapping an LLM is now a config change. The differentiator has moved up the stack — to <code>data</code>.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🧪</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">science</span></div>
       <h3>Data is the moat</h3>
       <p>Freshness, quality, lineage, and evaluation pipelines are what make an AI system actually trustworthy in production.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🛰️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">satellite_alt</span></div>
       <h3>Someone runs the pipes</h3>
       <p>Every reliable AI product has an orchestrator quietly doing the boring, critical work behind the scenes.</p>
     </div>
@@ -643,22 +663,22 @@
   </div>
   <div class="foundation-grid cols-2">
     <div class="foundation-card">
-      <div class="fc-icon">📚</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">menu_book</span></div>
       <h3>RAG needs fresh data</h3>
       <p>Documents must be continuously fetched, chunked, embedded, and indexed — or your retrieval answers go stale and wrong.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🎯</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">track_changes</span></div>
       <h3>Fine-tuning needs curated data</h3>
       <p>Labeled, deduplicated, versioned datasets — produced by a reproducible pipeline, not a one-off notebook on someone's laptop.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🤖</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">smart_toy</span></div>
       <h3>Agents need reliable tooling</h3>
       <p>Eval runs, tool execution, retries, human-in-the-loop checkpoints. All of this is a workflow — and workflows want an orchestrator.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">📊</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">bar_chart</span></div>
       <h3>Eval pipelines run forever</h3>
       <p>Prompt evals, regression suites, drift detection — scheduled, parallelised, tracked. The orchestration shape is identical to ML training.</p>
     </div>
@@ -678,22 +698,22 @@
   </div>
   <div class="foundation-grid cols-2">
     <div class="foundation-card">
-      <div class="fc-icon">🐍</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">code</span></div>
       <h3>Python-native</h3>
       <p>The ML/AI stack already lives in Python. No new DSL, no language boundary between your training code and your orchestration code.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🔌</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">power</span></div>
       <h3>Massive integration surface</h3>
       <p>1,500+ operators and hooks across cloud, data warehouses, vector DBs, and LLM providers. The "does it integrate with X" question is usually <code>yes</code>.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🏗️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">engineering</span></div>
       <h3>Battle-tested at scale</h3>
       <p>Runs critical pipelines at Airbnb, Netflix, Tesla, Stripe, Shopify, and tens of thousands more. The hard edge cases are already discovered.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">⚖️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">balance</span></div>
       <h3>Open governance</h3>
       <p>Vendor-neutral Apache Software Foundation project. No single company can take it away, rename it, or relicense it underneath you.</p>
     </div>
@@ -803,7 +823,7 @@
   </div>
   <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
     <div class="stat-card">
-      <div class="num">45k+ ★</div>
+      <div class="num">45k+ <span class="material-symbols-outlined" style="font-size:0.85em;vertical-align:-0.08em;color:#f5b301;">star</span></div>
       <div class="label">Stars on <code style="font-family:'SF Mono',monospace;font-size:12px;background:#f0f7ff;padding:1px 5px;border-radius:3px;color:#017CEE;">apache/airflow</code></div>
     </div>
     <div class="stat-card">
@@ -837,32 +857,32 @@
   </div>
   <div class="foundation-grid">
     <div class="foundation-card">
-      <div class="fc-icon">🧩</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">extension</span></div>
       <h3>DAG</h3>
       <p>A pipeline. A Python file that declares <code>tasks</code> and their dependencies — what runs, in what order, on what schedule.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">⚙️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">settings</span></div>
       <h3>Task / Operator</h3>
       <p>One unit of work — run SQL, call an API, train a model, prompt an LLM. Operators wrap the integrations.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">⏱️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">timer</span></div>
       <h3>Scheduler</h3>
       <p>Decides what runs and when, based on cron schedules, data-aware triggers, or external events.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🏃</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">directions_run</span></div>
       <h3>Executor / Workers</h3>
       <p>Actually runs the tasks — locally, on Celery, on Kubernetes, on the Edge worker, or your own runtime.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🗄️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">database</span></div>
       <h3>Metadata DB</h3>
       <p>Source of truth for runs, states, history, and lineage. Everything else is derived from it.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🪟</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">dashboard</span></div>
       <h3>UI &amp; API</h3>
       <p>Inspect, debug, re-run, integrate. The single pane of glass for everything happening in your platform.</p>
     </div>
@@ -1272,32 +1292,32 @@ ml_eval()</pre>
   </div>
   <div class="foundation-grid">
     <div class="foundation-card">
-      <div class="fc-icon">📦</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">inventory_2</span></div>
       <h3>Addressable</h3>
       <p>Each asset has a URI — <code>s3://lake/customer_events/</code> — that producers write and consumers read. The dataset, not the job, is the contract.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🔖</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">bookmark</span></div>
       <h3>Versioned &amp; observable</h3>
       <p>Every materialization is a tracked event: when it ran, what version, which DAG produced it, which consumers were triggered.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🧭</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">explore</span></div>
       <h3>Lineage by default</h3>
       <p>Airflow knows which assets feed which DAGs. A broken upstream isn't a mystery — it's a visible edge in the graph.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">👥</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">group</span></div>
       <h3>Owned by a team</h3>
       <p>An asset is a team's promise to the rest of the org: "we keep this fresh, correct, and on schedule." A product, not a side effect.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🔁</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">repeat</span></div>
       <h3>Composable across orgs</h3>
       <p>Asset-driven DAGs let independent teams compose pipelines without coordinating on cron schedules or shared infrastructure.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🤖</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">smart_toy</span></div>
       <h3>The AI substrate</h3>
       <p>RAG indexes, eval datasets, feature stores, agent memory — all of them are data products. Airflow is the platform that produces them.</p>
     </div>
@@ -1352,22 +1372,22 @@ ml_eval()</pre>
   </div>
   <div class="foundation-grid cols-2">
     <div class="foundation-card">
-      <div class="fc-icon">🗂️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">folder</span></div>
       <h3>Classic data engineering</h3>
       <p>ETL / ELT into the warehouse · Reverse ETL into SaaS tools · Data quality and validation · BI dashboard refresh · Compliance and audit jobs.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🧠</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">psychology</span></div>
       <h3>Machine learning</h3>
       <p>Feature engineering · Training and evaluation runs · Model deployment and promotion · Drift detection · Scheduled retraining.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">✨</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">auto_awesome</span></div>
       <h3>Generative AI</h3>
       <p>RAG ingestion and re-embedding · Eval pipelines for prompts and agents · Fine-tuning dataset curation · Multi-step agent backends.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🛠️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">build</span></div>
       <h3>Operations &amp; tooling</h3>
       <p>Infrastructure automation · Cross-system data movement · Scheduled internal tooling · Notification and reporting workflows.</p>
     </div>
@@ -1493,32 +1513,32 @@ ml_eval()</pre>
   </div>
   <div class="foundation-grid">
     <div class="foundation-card">
-      <div class="fc-icon">📖</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">auto_stories</span></div>
       <h3>Reading &gt; writing</h3>
       <p>You spend 80% of OSS time reading other people's code. That's where the real upskilling happens — pattern recognition compounds.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🧪</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">science</span></div>
       <h3>Tests are documentation</h3>
       <p>A good test suite teaches you a system faster than any README. Read the tests first, then the code.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">✍️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">edit</span></div>
       <h3>Async, written communication</h3>
       <p>Clear PR descriptions and design docs are a force multiplier — at work, in OSS, and on your resume.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🔍</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">search</span></div>
       <h3>Code review is a skill</h3>
       <p>Giving and receiving review well separates senior engineers from everyone else. OSS is the gym for it.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🎯</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">track_changes</span></div>
       <h3>Scope discipline</h3>
       <p>Small, reviewable PRs ship. Big ones rot. "Make the change small. Make it easy to review." Always.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">⏳</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">hourglass_empty</span></div>
       <h3>Patience &amp; persistence</h3>
       <p>Reviews take days. Designs take weeks. Reputations take months. Show up anyway — that's the whole game.</p>
     </div>
@@ -1569,22 +1589,22 @@ ml_eval()</pre>
   </div>
   <div class="foundation-grid cols-2">
     <div class="foundation-card">
-      <div class="fc-icon">💭</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">chat_bubble</span></div>
       <h3>Intention is all you need</h3>
       <p>Natural language is the new programming language. Write the intent clearly; let the AI generate the diff. Your job is the spec — not the syntax — and the development loop is now <strong>describe → review → refine</strong>.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🔍</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">search</span></div>
       <h3>You still own every line</h3>
       <p>AI-generated doesn't mean reviewed. You're responsible for understanding what was committed — line by line, side effect by side effect. Skip this step and you ship slop.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🏛️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">account_balance</span></div>
       <h3>Architecture is what's left</h3>
       <p>Boilerplate, refactors, and migrations are commodity now. The remaining differentiator is system design, judgment calls, and code review — the parts an AI can't outsource for you.</p>
     </div>
     <div class="foundation-card">
-      <div class="fc-icon">🛡️</div>
+      <div class="fc-icon"><span class="material-symbols-outlined">shield</span></div>
       <h3>The AI-spam tax on OSS</h3>
       <p>Maintainers are drowning in low-effort, AI-generated PRs and issues. The community response: <strong>auto-triage</strong> bots, AI-assisted first-pass review, and humans only seeing what survived the filter.</p>
     </div>
