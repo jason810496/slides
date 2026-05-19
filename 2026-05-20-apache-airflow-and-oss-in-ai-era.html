@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apache Airflow in the AI Era</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+  }
+  .slide {
+    width: 1280px;
+    min-height: 720px;
+    margin: 32px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    padding: 64px 80px;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #017CEE 0%, #00C7B7 100%);
+  }
+  .slide.title, .slide.section {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b2d45 100%);
+    color: white;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .slide.title .eyebrow, .slide.section .eyebrow {
+    font-size: 15px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: #00C7B7; margin-bottom: 24px;
+  }
+  .slide.title .logo {
+    width: 120px; height: 120px; margin-bottom: 22px;
+    filter: drop-shadow(0 6px 20px rgba(0, 199, 183, 0.35));
+  }
+  .inline-logo {
+    height: 44px; width: auto;
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  .h2-with-logo {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 10px;
+  }
+  .h2-with-logo h2 { margin: 0; }
+  .slide.section .section-logo {
+    width: 96px; height: 96px; margin-bottom: 18px;
+    filter: drop-shadow(0 4px 14px rgba(0, 199, 183, 0.3));
+  }
+  .slide.title .title-row {
+    display: flex; align-items: center; gap: 28px; margin-bottom: 24px;
+  }
+  .slide.title .title-row h1 { margin-bottom: 0; }
+  .arch-img {
+    width: 100%; height: auto;
+    background: white;
+    border: 1px solid #e8eaf0;
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .vendor-pills {
+    display: flex; flex-wrap: wrap; gap: 6px 8px;
+    margin-top: 8px;
+  }
+  .vendor-pills span {
+    background: #f0f7ff; color: #017CEE; border: 1px solid #b3d8ff;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+  }
+  .vendor-pills span.alt {
+    background: #fff4e8; color: #c2410c; border-color: #ffd0a0;
+  }
+  .slide.title h1 {
+    font-size: 56px; font-weight: 700; line-height: 1.1;
+    color: white; margin-bottom: 24px; max-width: 900px;
+  }
+  .slide.section h1 {
+    font-size: 64px; font-weight: 700; line-height: 1.1;
+    color: white; margin-bottom: 18px; max-width: 900px;
+  }
+  .slide.title .subtitle, .slide.section .subtitle {
+    font-size: 22px; color: rgba(255,255,255,0.75);
+    max-width: 820px; line-height: 1.55;
+  }
+  .slide.title .tag-row {
+    display: flex; gap: 12px; margin-top: 44px; flex-wrap: wrap;
+  }
+  .slide.title .tag {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85); padding: 6px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 500;
+  }
+  .slide.title .speaker {
+    margin-top: 40px; font-size: 18px; color: rgba(255,255,255,0.85);
+  }
+  .slide.title .speaker strong { color: #00C7B7; }
+  .slide.title .speaker .sub { display: block; margin-top: 8px; font-size: 16px; color: rgba(255,255,255,0.7); }
+  .slide.title .speaker .sub a { color: #00C7B7; text-decoration: none; }
+  .slide.title .speaker .sub a:hover { color: #ffffff; }
+
+  .slide.section .kicker {
+    font-size: 13px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 14px;
+  }
+
+  .slide h2 {
+    font-size: 36px; font-weight: 700; color: #0d1b2a;
+    margin-bottom: 10px; line-height: 1.2;
+  }
+  .slide h2 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #017CEE, #00C7B7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .slide .why-label {
+    font-size: 14px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #017CEE; margin-bottom: 10px;
+  }
+  .slide .why-text {
+    font-size: 19px; color: #3a3a4a; line-height: 1.55;
+    margin-bottom: 28px; max-width: 920px; font-style: italic;
+  }
+  .slide h3 {
+    font-size: 18px; font-weight: 700; color: #017CEE;
+    margin-bottom: 12px; margin-top: 8px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .slide p { font-size: 17px; line-height: 1.65; color: #3a3a4a; margin-bottom: 10px; }
+
+  .two-col {
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px; flex: 1;
+  }
+  .two-col.even { grid-template-columns: 1fr 1fr; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; flex: 1; }
+
+  ul.caps { list-style: none; margin: 0; padding: 0; }
+  ul.caps li {
+    font-size: 17px; line-height: 1.55; color: #3a3a4a;
+    padding: 9px 0 9px 28px; position: relative;
+    border-bottom: 1px solid #f0f2f5;
+  }
+  ul.caps li:last-child { border-bottom: none; }
+  ul.caps li::before {
+    content: '▸'; color: #017CEE; position: absolute;
+    left: 4px; font-size: 12px; top: 13px;
+  }
+  ul.caps li strong { color: #0d1b2a; }
+  ul.caps li code {
+    background: #f0f7ff; color: #017CEE; padding: 1px 5px;
+    border-radius: 3px; font-size: 13px; font-family: 'SF Mono', monospace;
+  }
+
+  .badge {
+    display: inline-block; padding: 4px 12px; border-radius: 14px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 14px;
+  }
+  .badge.blue   { background: #e8f4ff; color: #017CEE; border: 1px solid #b3d8ff; }
+  .badge.green  { background: #e8fff8; color: #00897b; border: 1px solid #a0ead8; }
+  .badge.purple { background: #f0ecff; color: #6c5ce7; border: 1px solid #c8b8f8; }
+  .badge.orange { background: #fff4e8; color: #e17055; border: 1px solid #ffd0a0; }
+  .badge.teal   { background: #e0f7f4; color: #00796b; border: 1px solid #80cbc4; }
+  .badge.gray   { background: #f4f4f6; color: #555;    border: 1px solid #ddd; }
+
+  .callout {
+    background: #f0f7ff; border-left: 4px solid #017CEE;
+    padding: 17px 22px; border-radius: 0 8px 8px 0;
+    margin-top: 20px; font-size: 17px; color: #0d1b2a; line-height: 1.55;
+  }
+  .callout.green { background: #f0fff8; border-left-color: #00897b; }
+  .callout.teal  { background: #e6fbf8; border-left-color: #00C7B7; }
+  .callout.orange { background: #fff7ed; border-left-color: #e17055; }
+
+  .foundation-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 16px; flex: 1;
+  }
+  .foundation-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .foundation-card {
+    background: #f8f9fc; border: 1px solid #e8eaf0;
+    border-radius: 10px; padding: 24px 24px;
+  }
+  .foundation-card .fc-icon { font-size: 28px; margin-bottom: 12px; }
+  .foundation-card h3 {
+    font-size: 19px; font-weight: 700; color: #0d1b2a;
+    margin: 0 0 10px 0; text-transform: none; letter-spacing: 0;
+  }
+  .foundation-card p { font-size: 17px; color: #444; margin: 0; line-height: 1.55; }
+  .foundation-card code {
+    font-size: 12px; font-family: 'SF Mono', monospace;
+    background: #eef2ff; color: #017CEE; padding: 1px 5px; border-radius: 3px;
+  }
+
+  .timeline {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 14px; margin-top: 16px;
+  }
+  .timeline .t-step {
+    background: #f8f9fc; border: 1px solid #e8eaf0;
+    border-radius: 10px; padding: 16px 16px;
+  }
+  .timeline .t-step .t-year {
+    color: #017CEE; font-weight: 700; font-size: 18px; margin-bottom: 6px;
+  }
+  .timeline .t-step .t-what {
+    font-size: 13px; color: #3a3a4a; line-height: 1.5;
+  }
+  .timeline .t-step .t-what strong { color: #0d1b2a; }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 28px;
+  }
+  .stat-card {
+    background: #f8f9fc; border: 1px solid #e8eaf0;
+    border-radius: 10px; padding: 22px 20px; text-align: center;
+  }
+  .stat-card .num {
+    font-size: 38px; font-weight: 700; line-height: 1;
+    background: linear-gradient(90deg, #017CEE, #00C7B7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat-card .label {
+    font-size: 14px; color: #555; margin-top: 8px; line-height: 1.45;
+  }
+
+  .logo-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 12px; margin-top: 20px;
+  }
+  .logo-grid .logo-cell {
+    background: #f8f9fc; border: 1px solid #e8eaf0;
+    border-radius: 8px; padding: 14px 8px;
+    text-align: center; font-size: 15px; font-weight: 600;
+    color: #0d1b2a;
+  }
+  .logo-grid .logo-cell.more {
+    background: #e8f4ff; color: #017CEE; border-color: #b3d8ff;
+  }
+
+  pre.code-block {
+    background: #0d1b2a; border-radius: 8px; padding: 24px 28px;
+    font-family: 'SF Mono', 'Fira Code', monospace; font-size: 14px;
+    line-height: 1.65; color: #e8eaf0; overflow: hidden;
+  }
+  pre.code-block .kw  { color: #00C7B7; }
+  pre.code-block .cls { color: #79c0ff; }
+  pre.code-block .fn  { color: #d2a8ff; }
+  pre.code-block .str { color: #a5d6ff; }
+  pre.code-block .cmt { color: #6e7681; font-style: italic; }
+  pre.code-block .ann { color: #ffa657; }
+  pre.code-block .num { color: #f78166; }
+
+  .quote-slide {
+    justify-content: center; align-items: center;
+  }
+  .quote-slide blockquote {
+    font-size: 32px; line-height: 1.5; color: #0d1b2a;
+    font-weight: 600; max-width: 1120px; text-align: center;
+  }
+  .quote-slide blockquote .line {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .quote-slide blockquote .accent {
+    background: linear-gradient(90deg, #017CEE, #00C7B7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .quote-slide .attr {
+    margin-top: 28px; color: #555; font-size: 16px;
+  }
+
+  .qna {
+    justify-content: center; align-items: center; text-align: center;
+  }
+  .qna h1 {
+    font-size: 120px; font-weight: 800; line-height: 1;
+    background: linear-gradient(90deg, #017CEE, #00C7B7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .qna .links {
+    font-size: 18px; color: #3a3a4a;
+  }
+  .qna .links .label {
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: #017CEE; font-weight: 700; margin-bottom: 10px;
+  }
+  .qna .links a { color: #017CEE; text-decoration: none; font-weight: 600; }
+  .qna .links a:hover { text-decoration: underline; }
+
+  .slide-num {
+    position: absolute; bottom: 24px; right: 32px;
+    font-size: 12px; color: #bbb; font-weight: 500;
+  }
+  .slide-brand {
+    position: absolute; bottom: 24px; left: 32px;
+    font-size: 12px; color: #999; font-weight: 600; letter-spacing: 0.5px;
+  }
+  .slide.title .slide-num, .slide.section .slide-num { color: rgba(255,255,255,0.4); }
+  .slide.title .slide-brand, .slide.section .slide-brand { color: rgba(255,255,255,0.5); }
+
+  /* UI mockups (pure CSS recreations of Airflow UI views) */
+  .ui-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 8px; flex: 1;
+  }
+  .ui-mockup {
+    background: white;
+    border: 1px solid #d8dde5;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .ui-mockup .ui-bar {
+    background: linear-gradient(90deg, #017CEE 0%, #00C7B7 100%);
+    color: white;
+    padding: 7px 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+    text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ui-mockup .ui-bar .dots { display: flex; gap: 5px; }
+  .ui-mockup .ui-bar .dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+  }
+  .ui-mockup .ui-body {
+    padding: 14px 14px 12px;
+    background: #fafbfc; flex: 1;
+    font-size: 11px;
+  }
+
+  /* Grid View */
+  .grid-mock {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    row-gap: 6px;
+    column-gap: 10px;
+    align-items: center;
+  }
+  .grid-mock .gm-name {
+    font-family: 'SF Mono', monospace;
+    font-size: 11px;
+    color: #0d1b2a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .grid-mock .gm-runs { display: flex; gap: 2px; }
+  .grid-mock .gm-runs span {
+    width: 11px; height: 18px; border-radius: 2px;
+    display: inline-block;
+  }
+  .gm-runs .s { background: #22c55e; }
+  .gm-runs .r { background: #3b82f6; }
+  .gm-runs .f { background: #ef4444; }
+  .gm-runs .k { background: #d1d5db; }
+  .gm-runs .q { background: #fbbf24; }
+  .gm-runs .u { background: #ffffff; border: 1px solid #d1d5db; }
+
+  .ui-legend {
+    display: flex; gap: 12px; margin-top: 10px;
+    font-size: 10px; color: #6b7280;
+    font-family: 'SF Mono', monospace;
+  }
+  .ui-legend .lg { display: flex; align-items: center; gap: 4px; }
+  .ui-legend .lg i {
+    width: 10px; height: 10px; border-radius: 2px; display: inline-block;
+  }
+
+  /* Graph View */
+  .graph-mock {
+    position: relative;
+    height: 180px;
+  }
+  .graph-mock svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .graph-mock .node {
+    position: absolute;
+    background: white;
+    border: 2px solid;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: 'SF Mono', monospace;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    z-index: 2;
+  }
+  .graph-mock .node.s { border-color: #22c55e; color: #15803d; background: #f0fdf4; }
+  .graph-mock .node.f { border-color: #ef4444; color: #b91c1c; background: #fef2f2; }
+  .graph-mock .node.r { border-color: #3b82f6; color: #1d4ed8; background: #eff6ff; }
+  .graph-mock .node.k { border-color: #d1d5db; color: #6b7280; background: #f9fafb; }
+
+  /* Gantt View */
+  .gantt-mock { display: flex; flex-direction: column; gap: 6px; }
+  .gantt-mock .row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 10px;
+    font-family: 'SF Mono', monospace;
+    font-size: 10px;
+  }
+  .gantt-mock .row .gname { color: #0d1b2a; text-align: right; }
+  .gantt-mock .row .track {
+    position: relative;
+    height: 14px;
+    background: #eef2f7;
+    border-radius: 3px;
+  }
+  .gantt-mock .row .bar {
+    position: absolute; top: 0; bottom: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #017CEE, #00C7B7);
+  }
+  .gantt-mock .row .bar.f { background: #ef4444; }
+  .gantt-mock .row .bar.q { background: #fbbf24; }
+
+  /* Logs View */
+  .logs-mock {
+    background: #0d1b2a;
+    color: #d8dde5;
+    font-family: 'SF Mono', monospace;
+    font-size: 10.5px;
+    line-height: 1.55;
+    padding: 12px 14px;
+    border-radius: 6px;
+    height: 100%;
+    overflow: hidden;
+  }
+  .logs-mock div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logs-mock .ts { color: #6e7681; }
+  .logs-mock .lvl-i { color: #00C7B7; }
+  .logs-mock .lvl-w { color: #ffa657; }
+  .logs-mock .lvl-e { color: #ef4444; }
+
+  /* Asset graph mockup */
+  .asset-graph {
+    position: relative;
+    height: 230px;
+    background: #f8f9fc;
+    border: 1px solid #e8eaf0;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .asset-graph svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .asset-graph .a-node {
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-family: 'SF Mono', monospace;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    z-index: 2;
+  }
+  .asset-graph .a-node.dag {
+    border: 2px solid #017CEE; color: #017CEE; background: #f0f7ff;
+  }
+  .asset-graph .a-node.asset {
+    border: 2px solid #00C7B7; color: #00796b; background: #e6fbf8;
+  }
+  .asset-graph .a-node .a-label {
+    font-size: 9px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: #6b7280; display: block; margin-bottom: 2px;
+  }
+
+  @media print {
+    body { background: white; }
+    .slide { margin: 0; border-radius: 0; box-shadow: none; width: 100%; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide title">
+  <img class="logo"
+       src="https://raw.githubusercontent.com/apache/airflow/main/airflow-core/docs/img/logos/airflow_transparent.png"
+       alt="Apache Airflow logo" />
+  <div class="eyebrow">Workflow Orchestration · 2026</div>
+  <h1>Apache Airflow in the AI Era</h1>
+  <div class="subtitle">
+    Generative AI made building easier than ever — but reliable AI in production still
+    runs on data pipelines. Why Airflow remains the orchestrator under modern AI,
+    and what I learned getting to committer along the way.
+  </div>
+  <div class="tag-row">
+    <span class="tag">Why Airflow</span>
+    <span class="tag">Core Concepts</span>
+    <span class="tag">AI Use Cases</span>
+    <span class="tag">Open Source Journey</span>
+  </div>
+  <div class="speaker">
+    <strong>Jason (Zhe-You) Liu</strong> · Apache Airflow Committer
+    <span class="sub">
+      <a href="https://github.com/jason810496">github.com/jason810496</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/zhe-you-liu/">linkedin.com/in/zhe-you-liu</a>
+      &nbsp;·&nbsp;
+      <a href="https://blog.zhu424.dev">blog.zhu424.dev</a>
+    </span>
+  </div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- SLIDE 2: Opening / Premise -->
+<div class="slide">
+  <div class="badge blue">The Premise</div>
+  <h2>GenAI made <em>building</em> easy. Production is still hard.</h2>
+  <div class="why-label">Why this talk</div>
+  <div class="why-text">
+    A demo takes a weekend. A reliable AI product takes a pipeline. Behind every successful
+    AI system is data being ingested, transformed, validated, and delivered — continuously.
+  </div>
+  <div class="foundation-grid">
+    <div class="foundation-card">
+      <div class="fc-icon">⚡</div>
+      <h3>Models are commodities</h3>
+      <p>Swapping an LLM is now a config change. The differentiator has moved up the stack — to <code>data</code>.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🧪</div>
+      <h3>Data is the moat</h3>
+      <p>Freshness, quality, lineage, and evaluation pipelines are what make an AI system actually trustworthy in production.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🛰️</div>
+      <h3>Someone runs the pipes</h3>
+      <p>Every reliable AI product has an orchestrator quietly doing the boring, critical work behind the scenes.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- SLIDE 3: Agenda -->
+<div class="slide">
+  <div class="badge gray">Agenda</div>
+  <h2>What we'll cover today</h2>
+  <div class="why-label">Three pillars</div>
+  <div class="why-text">Why Airflow exists, what it actually is, and what I've learned by contributing to it.</div>
+  <div class="three-col">
+    <div class="foundation-card">
+      <div class="fc-icon">01</div>
+      <h3>Why Apache Airflow</h3>
+      <p>From the Big Data era to the AI era — why orchestration is more important now than ever before.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">02</div>
+      <h3>What Airflow Is</h3>
+      <p>Core concepts, who runs it in production, and the common use-cases driving its continued adoption.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">03</div>
+      <h3>Open Source</h3>
+      <p>Lessons from going from zero to Apache Airflow committer — and the honest case for contributing.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- SLIDE 4: Section 1 Cover -->
+<div class="slide section">
+  <img class="section-logo"
+       src="https://raw.githubusercontent.com/apache/airflow/main/airflow-core/docs/img/logos/airflow_transparent.png"
+       alt="Apache Airflow logo" />
+  <div class="kicker">Part One</div>
+  <h1>Why Apache Airflow?</h1>
+  <div class="subtitle">From the Big Data era to the AI era — the orchestration problem never went away. It grew.</div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- SLIDE 5: Big Data Era origin -->
+<div class="slide">
+  <div class="badge blue">The Big Data Era · ~2010</div>
+  <h2>When data outgrew the laptop</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    Hadoop, Hive, and Spark made petabyte-scale compute normal — and the operational
+    cost of running thousands of interdependent jobs collapsed cron and bash scripts.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <ul class="caps">
+      <li><strong>Pipelines exploded in count.</strong> Single jobs became <code>thousands</code> of interdependent tasks across teams.</li>
+      <li><strong>Cron couldn't express dependencies.</strong> "Run B only after A succeeded for that date" needed custom glue everywhere.</li>
+      <li><strong>Failures were silent.</strong> A bad partition at 2am surfaced at 9am in a Monday standup.</li>
+      <li><strong>Backfills were terrifying.</strong> Re-running a week of history meant praying you knew every downstream dependency.</li>
+      <li><strong>Observability was a wiki page.</strong> "What ran? When? Did it succeed?" lived in tribal knowledge.</li>
+    </ul>
+    <div>
+      <div class="callout">
+        "What ran? When? Did it succeed? What does it depend on? How do I re-run just yesterday?" — every data engineer, 2014.
+      </div>
+      <div class="callout green" style="margin-top: 16px;">
+        The orchestration gap was real, expensive, and unsolved. Airbnb felt it acutely.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- SLIDE 6: AI Era arrives -->
+<div class="slide">
+  <div class="badge purple">The AI Era · Now</div>
+  <h2>The orchestration problem didn't go away — it <em>grew</em>.</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    Every AI capability you ship has a pipeline behind it. Inference is the tip of the iceberg;
+    everything underneath is a data workflow that has to be scheduled, validated, and observable.
+  </div>
+  <div class="foundation-grid cols-2">
+    <div class="foundation-card">
+      <div class="fc-icon">📚</div>
+      <h3>RAG needs fresh data</h3>
+      <p>Documents must be continuously fetched, chunked, embedded, and indexed — or your retrieval answers go stale and wrong.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🎯</div>
+      <h3>Fine-tuning needs curated data</h3>
+      <p>Labeled, deduplicated, versioned datasets — produced by a reproducible pipeline, not a one-off notebook on someone's laptop.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🤖</div>
+      <h3>Agents need reliable tooling</h3>
+      <p>Eval runs, tool execution, retries, human-in-the-loop checkpoints. All of this is a workflow — and workflows want an orchestrator.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">📊</div>
+      <h3>Eval pipelines run forever</h3>
+      <p>Prompt evals, regression suites, drift detection — scheduled, parallelised, tracked. The orchestration shape is identical to ML training.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- SLIDE 7: Why Airflow specifically -->
+<div class="slide">
+  <div class="badge teal">Why Airflow, Specifically</div>
+  <h2>Why teams keep choosing Airflow for AI workloads</h2>
+  <div class="why-label">The honest answer</div>
+  <div class="why-text">
+    Plenty of orchestrators exist. Airflow keeps winning the boring, important criteria —
+    the ones that matter once a workflow has to run every day for five years.
+  </div>
+  <div class="foundation-grid cols-2">
+    <div class="foundation-card">
+      <div class="fc-icon">🐍</div>
+      <h3>Python-native</h3>
+      <p>The ML/AI stack already lives in Python. No new DSL, no language boundary between your training code and your orchestration code.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🔌</div>
+      <h3>Massive integration surface</h3>
+      <p>1,500+ operators and hooks across cloud, data warehouses, vector DBs, and LLM providers. The "does it integrate with X" question is usually <code>yes</code>.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🏗️</div>
+      <h3>Battle-tested at scale</h3>
+      <p>Runs critical pipelines at Airbnb, Netflix, Tesla, Stripe, Shopify, and tens of thousands more. The hard edge cases are already discovered.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">⚖️</div>
+      <h3>Open governance</h3>
+      <p>Vendor-neutral Apache Software Foundation project. No single company can take it away, rename it, or relicense it underneath you.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">7</div>
+</div>
+
+<!-- SLIDE 8: Open Governance / Vendor neutrality -->
+<div class="slide">
+  <div class="badge gray">Open Governance · True Multi-Vendor</div>
+  <h2>Not just open source — <em>open governance</em></h2>
+  <div class="why-label">Why this matters</div>
+  <div class="why-text">
+    Plenty of orchestrators have an MIT-licensed repo. Almost all of them are controlled by
+    a single VC-backed company. Airflow is one of the few where no vendor can take it from you —
+    because no vendor owns it.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <div>
+      <h3>Vendors shipping managed Airflow</h3>
+      <div class="vendor-pills">
+        <span>Astronomer · Astro</span>
+        <span>AWS · MWAA</span>
+        <span>Google Cloud · Composer</span>
+        <span>Microsoft Azure · Data Factory</span>
+        <span>Alibaba Cloud · DataWorks</span>
+        <span>IBM · watsonx Pipelines</span>
+        <span>Cloudera · Data Engineering</span>
+      </div>
+      <h3 style="margin-top: 22px;">Active contributors come from</h3>
+      <div class="vendor-pills">
+        <span>Airbnb</span><span>Lyft</span><span>Astronomer</span>
+        <span>Google</span><span>AWS</span><span>Snowflake</span>
+        <span>Bloomberg</span><span>Robinhood</span><span>Slack</span>
+        <span>Yandex</span><span>Polidea</span><span>Apple</span>
+        <span>+ ~4,300 individuals</span>
+      </div>
+      <div class="callout green" style="margin-top: 20px;">
+        <strong>The Apache Way</strong> — meritocratic committers, vote-based decisions, no single company can relicense, rename, or kill the project.
+      </div>
+    </div>
+    <div>
+      <h3>Single-vendor open source carries hidden risk</h3>
+      <ul class="caps">
+        <li><strong>Open-core ≠ open governance.</strong> The license tells you what you can read; the governance tells you who decides what ships.</li>
+        <li><strong>Roadmap risk.</strong> One company's pivot or acquisition can reshape — or end — the project overnight.</li>
+        <li><strong>Relicense risk.</strong> Recent history (Elastic, MongoDB, HashiCorp, Redis) shows MIT/Apache can flip to BSL when one owner controls the repo.</li>
+        <li><strong>Hiring &amp; expertise risk.</strong> If a single vendor goes under, the concentration of expertise goes with it.</li>
+      </ul>
+      <div class="callout orange" style="margin-top: 14px;">
+        <strong>If "open source" matters for procurement,</strong> open governance is the real signal — not the license text.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">8</div>
+</div>
+
+<!-- SLIDE 9: Section 2 Cover -->
+<div class="slide section">
+  <img class="section-logo"
+       src="https://raw.githubusercontent.com/apache/airflow/main/airflow-core/docs/img/logos/airflow_transparent.png"
+       alt="Apache Airflow logo" />
+  <div class="kicker">Part Two</div>
+  <h1>What is Apache Airflow?</h1>
+  <div class="subtitle">Core ideas, who uses it in production, and what they use it for.</div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">9</div>
+</div>
+
+<!-- SLIDE 10: Birth + adoption timeline -->
+<div class="slide">
+  <div class="badge green">2014 → 2026</div>
+  <div class="h2-with-logo">
+    <img class="inline-logo"
+         src="https://raw.githubusercontent.com/apache/airflow/main/airflow-core/docs/img/logos/airflow_transparent.png"
+         alt="Apache Airflow logo" />
+    <h2>Airflow: workflows as code, owned by a community</h2>
+  </div>
+  <div class="why-label">Why it stuck</div>
+  <div class="why-text">
+    Maxime Beauchemin at Airbnb built it to tame internal data pipelines. Open source and the
+    Apache governance model turned it into the industry default.
+  </div>
+  <div class="timeline">
+    <div class="t-step">
+      <div class="t-year">2014</div>
+      <div class="t-what">Born inside <strong>Airbnb</strong> to coordinate ETL workflows in Python.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">2016</div>
+      <div class="t-what">Enters the <strong>Apache Incubator</strong>; vendor-neutral governance.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">2019</div>
+      <div class="t-what">Promoted to <strong>Top-Level Project</strong> at the ASF.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">2020</div>
+      <div class="t-what">Airflow <strong>2.0</strong>: TaskFlow API, scheduler HA, REST API.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">2025</div>
+      <div class="t-what">Airflow <strong>3.0</strong>: Task SDK, multi-language tasks, AI-native primitives.</div>
+    </div>
+  </div>
+  <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="stat-card">
+      <div class="num">45k+ ★</div>
+      <div class="label">Stars on <code style="font-family:'SF Mono',monospace;font-size:12px;background:#f0f7ff;padding:1px 5px;border-radius:3px;color:#017CEE;">apache/airflow</code></div>
+    </div>
+    <div class="stat-card">
+      <div class="num">4,300+</div>
+      <div class="label">Code contributors across the project's history</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">17k+</div>
+      <div class="label">Forks · public derivatives and downstream work</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">20M+/mo</div>
+      <div class="label"><code style="font-family:'SF Mono',monospace;font-size:12px;background:#f0f7ff;padding:1px 5px;border-radius:3px;color:#017CEE;">pip install apache-airflow</code> · PyPI installs per month</div>
+    </div>
+  </div>
+  <div class="callout green" style="margin-top: 14px;">
+    <strong>30,000+ organizations</strong> running Airflow in production · <strong>11 years</strong> in the open · <strong>Apache 2.0</strong> license, forever.
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">10</div>
+</div>
+
+<!-- SLIDE 11: Definition + core concepts -->
+<div class="slide">
+  <div class="badge blue">In One Sentence</div>
+  <h2>An open-source platform to <em>author</em>, <em>schedule</em>, and <em>monitor</em> workflows as code.</h2>
+  <div class="why-label">The mental model</div>
+  <div class="why-text">
+    Workflows are <strong>DAGs</strong> — Directed Acyclic Graphs of tasks, written in Python.
+    Airflow runs them on a schedule, on a trigger, or on demand — and gives you one place to see everything.
+  </div>
+  <div class="foundation-grid">
+    <div class="foundation-card">
+      <div class="fc-icon">🧩</div>
+      <h3>DAG</h3>
+      <p>A pipeline. A Python file that declares <code>tasks</code> and their dependencies — what runs, in what order, on what schedule.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">⚙️</div>
+      <h3>Task / Operator</h3>
+      <p>One unit of work — run SQL, call an API, train a model, prompt an LLM. Operators wrap the integrations.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">⏱️</div>
+      <h3>Scheduler</h3>
+      <p>Decides what runs and when, based on cron schedules, data-aware triggers, or external events.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🏃</div>
+      <h3>Executor / Workers</h3>
+      <p>Actually runs the tasks — locally, on Celery, on Kubernetes, on the Edge worker, or your own runtime.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🗄️</div>
+      <h3>Metadata DB</h3>
+      <p>Source of truth for runs, states, history, and lineage. Everything else is derived from it.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🪟</div>
+      <h3>UI &amp; API</h3>
+      <p>Inspect, debug, re-run, integrate. The single pane of glass for everything happening in your platform.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">11</div>
+</div>
+
+<!-- SLIDE 12: Code example -->
+<div class="slide">
+  <div class="badge green">A DAG in 20 Lines</div>
+  <h2>RAG ingestion pipeline, expressed as a DAG</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    The point isn't the syntax — it's that this is plain Python, version-controlled,
+    code-reviewed, testable, and observable, just like the rest of your codebase.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <pre class="code-block"><span class="kw">from</span> airflow.sdk <span class="kw">import</span> dag, task
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime
+
+<span class="ann">@dag</span>(
+    schedule=<span class="str">"@hourly"</span>,
+    start_date=datetime(<span class="num">2026</span>, <span class="num">1</span>, <span class="num">1</span>),
+    catchup=<span class="kw">False</span>,
+    tags=[<span class="str">"rag"</span>, <span class="str">"ai"</span>],
+)
+<span class="kw">def</span> <span class="fn">rag_ingest</span>():
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">fetch_docs</span>() -&gt; <span class="cls">list</span>[<span class="cls">str</span>]:
+        <span class="kw">return</span> list_new_documents_from_s3()
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">chunk_and_embed</span>(docs) -&gt; <span class="cls">list</span>[<span class="cls">dict</span>]:
+        <span class="kw">return</span> [embed(c) <span class="kw">for</span> d <span class="kw">in</span> docs
+                         <span class="kw">for</span> c <span class="kw">in</span> split(d)]
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">upsert_to_vector_db</span>(records):
+        pinecone.upsert(records)
+
+    upsert_to_vector_db(chunk_and_embed(fetch_docs()))
+
+rag_ingest()</pre>
+    <div>
+      <h3>What you get for free</h3>
+      <ul class="caps">
+        <li><strong>Scheduling</strong> — Airflow runs this every hour, with catchup and backfill controls</li>
+        <li><strong>Dependencies</strong> — task ordering inferred from the Python data flow</li>
+        <li><strong>Retries &amp; SLAs</strong> — declarative retry policies, alerting on failure</li>
+        <li><strong>Observability</strong> — logs, run history, lineage, all in the Airflow UI</li>
+        <li><strong>Idempotency hooks</strong> — every run gets a logical date you can key off</li>
+        <li><strong>Integrations</strong> — drop in operators for S3, Snowflake, Pinecone, OpenAI, etc.</li>
+      </ul>
+      <div class="callout teal" style="margin-top: 14px;">
+        Same shape works for ML training, eval pipelines, agent backends, and classic ETL.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">12</div>
+</div>
+
+<!-- SLIDE 13: Production-grade primitives -->
+<div class="slide">
+  <div class="badge orange">What Makes It Production-Grade</div>
+  <h2>The boring features that matter at 3am</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    A pipeline that runs once is a script. A pipeline that runs every day for five years
+    needs retries, alerts, backfills, and observability — built in, not bolted on.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <ul class="caps">
+      <li><strong>Retries with backoff</strong> — per-task or per-DAG, with exponential delay. Transient errors heal themselves.</li>
+      <li><strong>SLAs &amp; alerting</strong> — declare "this task must finish in 30 min" and get paged when it doesn't.</li>
+      <li><strong>Sensors</strong> — wait for a file, a partition, an API, or another DAG before continuing.</li>
+      <li><strong>Deferrable operators</strong> — long waits without burning a worker slot; freed back to the pool.</li>
+      <li><strong>Callbacks</strong> — <code>on_failure</code>, <code>on_success</code>, <code>on_retry</code>, <code>sla_miss</code> — wire into Slack, PagerDuty, anything.</li>
+      <li><strong>Backfilling</strong> — re-run any historical window through the UI or CLI, with full dependency awareness.</li>
+      <li><strong>Catchup &amp; max_active_runs</strong> — control how aggressively missed runs are recovered.</li>
+      <li><strong>Manual retry from the UI</strong> — clear a single failed task and let Airflow figure out what to re-run.</li>
+    </ul>
+    <pre class="code-block"><span class="ann">@dag</span>(
+    schedule=<span class="str">"@hourly"</span>,
+    start_date=datetime(<span class="num">2026</span>, <span class="num">1</span>, <span class="num">1</span>),
+    catchup=<span class="kw">False</span>,
+    max_active_runs=<span class="num">1</span>,
+    default_args={
+        <span class="str">"retries"</span>: <span class="num">3</span>,
+        <span class="str">"retry_delay"</span>: timedelta(minutes=<span class="num">5</span>),
+        <span class="str">"retry_exponential_backoff"</span>: <span class="kw">True</span>,
+    },
+    on_failure_callback=page_oncall,
+    sla_miss_callback=alert_slack,
+)
+<span class="kw">def</span> <span class="fn">critical_pipeline</span>():
+
+    <span class="ann">@task</span>(
+        retries=<span class="num">5</span>,
+        execution_timeout=timedelta(minutes=<span class="num">15</span>),
+        sla=timedelta(minutes=<span class="num">30</span>),
+    )
+    <span class="kw">def</span> <span class="fn">call_external_api</span>():
+        <span class="kw">return</span> requests.get(<span class="str">"https://..."</span>).json()
+
+    <span class="ann">@task.sensor</span>(poke_interval=<span class="num">30</span>,
+                  timeout=<span class="num">3600</span>,
+                  mode=<span class="str">"reschedule"</span>)
+    <span class="kw">def</span> <span class="fn">wait_for_upstream</span>():
+        <span class="kw">return</span> s3_object_exists(<span class="str">"s3://lake/today.parquet"</span>)
+
+    wait_for_upstream() &gt;&gt; call_external_api()
+
+critical_pipeline()</pre>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">13</div>
+</div>
+
+<!-- SLIDE 14: The UI - Grid + Graph -->
+<div class="slide">
+  <div class="badge teal">The UI Tells the Story</div>
+  <h2>One pane of glass for every run, every task, every log</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    Code declares the pipeline. The Airflow UI is where you actually operate it — see what ran,
+    what failed, when, why, and what to retry. This is what separates an orchestrator from a cron job.
+  </div>
+  <div class="ui-grid">
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Grid View · all DAGs · last 24h</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body">
+        <div class="grid-mock">
+          <div class="gm-name">rag_ingest</div>
+          <div class="gm-runs">
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="f"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="r"></span><span class="u"></span>
+          </div>
+          <div class="gm-name">model_eval_daily</div>
+          <div class="gm-runs">
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="r"></span>
+          </div>
+          <div class="gm-name">feature_store_refresh</div>
+          <div class="gm-runs">
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="q"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="k"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="f"></span><span class="s"></span><span class="r"></span>
+          </div>
+          <div class="gm-name">finance_etl</div>
+          <div class="gm-runs">
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="u"></span>
+          </div>
+          <div class="gm-name">customer_events</div>
+          <div class="gm-runs">
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+          </div>
+        </div>
+        <div class="ui-legend">
+          <div class="lg"><i style="background:#22c55e"></i>success</div>
+          <div class="lg"><i style="background:#3b82f6"></i>running</div>
+          <div class="lg"><i style="background:#fbbf24"></i>queued</div>
+          <div class="lg"><i style="background:#ef4444"></i>failed</div>
+          <div class="lg"><i style="background:#d1d5db"></i>skipped</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Graph View · rag_ingest · 2026-05-18 14:00</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body">
+        <div class="graph-mock">
+          <svg width="100%" height="100%">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af" />
+              </marker>
+            </defs>
+            <path d="M 102,42 L 173,42"  stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
+            <path d="M 102,42 L 173,102" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
+            <path d="M 237,42 L 358,72"  stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
+            <path d="M 286,102 L 358,72" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
+          </svg>
+          <div class="node s" style="left: 8px; top: 30px;">fetch_docs</div>
+          <div class="node s" style="left: 178px; top: 30px;">chunk</div>
+          <div class="node s" style="left: 178px; top: 90px;">extract_meta</div>
+          <div class="node r" style="left: 362px; top: 60px;">embed</div>
+        </div>
+        <p style="margin-top: 10px; font-size: 13px; color: #6b7280;">Click any task → logs, retries, mapped instances, lineage.</p>
+      </div>
+    </div>
+
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Gantt View · task durations</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body">
+        <div class="gantt-mock">
+          <div class="row">
+            <div class="gname">fetch_docs</div>
+            <div class="track"><div class="bar" style="left:2%; width:18%"></div></div>
+          </div>
+          <div class="row">
+            <div class="gname">chunk</div>
+            <div class="track"><div class="bar" style="left:20%; width:22%"></div></div>
+          </div>
+          <div class="row">
+            <div class="gname">extract_meta</div>
+            <div class="track"><div class="bar" style="left:20%; width:14%"></div></div>
+          </div>
+          <div class="row">
+            <div class="gname">embed</div>
+            <div class="track"><div class="bar" style="left:42%; width:46%"></div></div>
+          </div>
+          <div class="row">
+            <div class="gname">upsert</div>
+            <div class="track"><div class="bar q" style="left:88%; width:8%"></div></div>
+          </div>
+          <div class="row">
+            <div class="gname">notify</div>
+            <div class="track"><div class="bar" style="left:96%; width:3%"></div></div>
+          </div>
+        </div>
+        <p style="margin-top: 8px; font-size: 11px; color: #6b7280;">Where time goes. Spot the bottleneck task at a glance.</p>
+      </div>
+    </div>
+
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Task Logs · embed · attempt 2 of 3</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body" style="padding: 8px;">
+        <div class="logs-mock">
+          <div><span class="ts">14:02:01</span> <span class="lvl-i">INFO</span> Starting attempt 2 of 3</div>
+          <div><span class="ts">14:02:01</span> <span class="lvl-i">INFO</span> Loaded 1,284 chunks from XCom</div>
+          <div><span class="ts">14:02:02</span> <span class="lvl-i">INFO</span> Calling embeddings API · batch_size=64</div>
+          <div><span class="ts">14:02:18</span> <span class="lvl-w">WARN</span> Rate-limited · backing off 4s</div>
+          <div><span class="ts">14:02:22</span> <span class="lvl-i">INFO</span> Resumed · 14 batches remaining</div>
+          <div><span class="ts">14:02:47</span> <span class="lvl-i">INFO</span> Wrote 1,284 vectors → Pinecone</div>
+          <div><span class="ts">14:02:47</span> <span class="lvl-i">INFO</span> Pushed XCom: vector_ids (len=1284)</div>
+          <div><span class="ts">14:02:48</span> <span class="lvl-i">INFO</span> Marking task SUCCESS · duration=46.7s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">14</div>
+</div>
+
+<!-- SLIDE 15: Dynamic at runtime -->
+<div class="slide">
+  <div class="badge purple">Dynamic at Runtime</div>
+  <h2>Pipelines that <em>react</em> to data, not just run on a clock</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    Real workflows don't have fixed shapes. Sometimes you need 3 tasks, sometimes 300.
+    Sometimes you promote a model, sometimes you don't. Airflow expresses both, in plain Python.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <pre class="code-block"><span class="ann">@dag</span>(schedule=<span class="str">"@daily"</span>,
+      start_date=datetime(<span class="num">2026</span>, <span class="num">1</span>, <span class="num">1</span>))
+<span class="kw">def</span> <span class="fn">ml_eval</span>():
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">list_models</span>() -&gt; <span class="cls">list</span>[<span class="cls">str</span>]:
+        <span class="kw">return</span> [<span class="str">"claude-opus-4-7"</span>,
+                <span class="str">"gpt-5"</span>,
+                <span class="str">"gemini-2-pro"</span>]
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">evaluate</span>(model: <span class="cls">str</span>) -&gt; <span class="cls">dict</span>:
+        <span class="kw">return</span> run_eval_suite(model)
+
+    <span class="ann">@task.branch</span>
+    <span class="kw">def</span> <span class="fn">pick_winner</span>(scores: <span class="cls">list</span>[<span class="cls">dict</span>]):
+        best = <span class="fn">max</span>(scores, key=<span class="kw">lambda</span> s: s[<span class="str">"acc"</span>])
+        <span class="kw">return</span> (<span class="str">"promote"</span> <span class="kw">if</span> best[<span class="str">"acc"</span>] &gt; <span class="num">0.9</span>
+                <span class="kw">else</span> <span class="str">"skip"</span>)
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">promote</span>(): ...
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">skip</span>(): ...
+
+    <span class="cmt"># expand = one task instance per item</span>
+    scores = evaluate.expand(model=list_models())
+    pick_winner(scores) &gt;&gt; [promote(), skip()]
+
+ml_eval()</pre>
+    <div>
+      <h3>What's happening here</h3>
+      <ul class="caps">
+        <li><strong>Dynamic Task Mapping</strong> — <code>evaluate.expand(...)</code> fans out into N parallel task instances, one per model, decided at runtime.</li>
+        <li><strong>Branching</strong> — <code>@task.branch</code> returns the task ID(s) to follow next; the rest are auto-skipped.</li>
+        <li><strong>XCom under the hood</strong> — <code>scores</code> flows from upstream tasks to the branch via Airflow's metadata store.</li>
+        <li><strong>UI support</strong> — the Grid and Graph views show mapped instances individually; you can clear and retry just one of the 300.</li>
+        <li><strong>Same pattern for everything</strong> — file processing, A/B evals, multi-tenant ETL, agent eval matrices.</li>
+      </ul>
+      <div class="callout">
+        <strong>Why it matters for AI:</strong> eval matrices, multi-prompt sweeps, and per-tenant fine-tunes are <em>natively</em> expressible — no custom job runner needed.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">15</div>
+</div>
+
+<!-- SLIDE 16: Asset / data-aware scheduling -->
+<div class="slide">
+  <div class="badge teal">Beyond Cron</div>
+  <h2>Asset scheduling: when <em>data</em> triggers the next pipeline</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    Cron answers "when". Assets answer "after what." Modern pipelines are coupled by data,
+    not the clock — Airflow makes that coupling first-class.
+  </div>
+  <div class="two-col" style="align-items: start; grid-template-columns: 0.85fr 1.15fr;">
+    <pre class="code-block"><span class="kw">from</span> airflow.sdk <span class="kw">import</span> asset, dag, task, Asset
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime
+
+<span class="cmt"># --- Producer: declares a data asset ---</span>
+<span class="ann">@asset</span>(schedule=<span class="str">"@hourly"</span>,
+        uri=<span class="str">"s3://lake/customer_events/"</span>)
+<span class="kw">def</span> <span class="fn">customer_events</span>(context):
+    df = extract_events()
+    write_parquet(<span class="str">"s3://lake/customer_events/"</span>, df)
+    <span class="cmt"># asset is "materialized" on success</span>
+
+<span class="cmt"># --- Consumer: triggered BY the asset ---</span>
+<span class="ann">@dag</span>(
+    schedule=[customer_events],   <span class="cmt"># data-aware</span>
+    start_date=datetime(<span class="num">2026</span>, <span class="num">1</span>, <span class="num">1</span>),
+)
+<span class="kw">def</span> <span class="fn">feature_store_refresh</span>():
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">build_features</span>():
+        ...
+    build_features()
+
+<span class="cmt"># --- Or combine multiple assets ---</span>
+<span class="ann">@dag</span>(schedule=(customer_events &amp; orders),
+      start_date=datetime(<span class="num">2026</span>, <span class="num">1</span>, <span class="num">1</span>))
+<span class="kw">def</span> <span class="fn">analytics_rollup</span>(): ...</pre>
+    <div>
+      <div class="asset-graph">
+        <svg width="100%" height="100%">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#00C7B7" />
+            </marker>
+          </defs>
+          <path d="M 162,48 L 218,106"  stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr2)" />
+          <path d="M 92,178  L 218,122" stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr2)" />
+          <path d="M 362,106 L 398,48"  stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr2)" />
+          <path d="M 362,122 L 398,178" stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr2)" />
+        </svg>
+        <div class="a-node dag" style="left: 10px; top: 24px;">
+          <span class="a-label">DAG</span>customer_events
+        </div>
+        <div class="a-node dag" style="left: 10px; top: 154px;">
+          <span class="a-label">DAG</span>orders
+        </div>
+        <div class="a-node asset" style="left: 220px; top: 89px;">
+          <span class="a-label">Asset</span>s3://lake/...
+        </div>
+        <div class="a-node dag" style="left: 400px; top: 24px;">
+          <span class="a-label">DAG</span>feature_store
+        </div>
+        <div class="a-node dag" style="left: 400px; top: 154px;">
+          <span class="a-label">DAG</span>analytics_rollup
+        </div>
+      </div>
+      <div class="callout teal" style="margin-top: 14px;">
+        Downstream DAGs run <strong>only when</strong> their upstream assets are refreshed — no more time-based guessing or brittle sensor chains.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">16</div>
+</div>
+
+<!-- SLIDE 17: Data Products -->
+<div class="slide">
+  <div class="badge orange">The Bigger Frame</div>
+  <h2>From pipelines to <em>data products</em></h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    Once data is addressable, versioned, and lineage-aware, a "pipeline" stops being the unit of work.
+    The unit becomes the <strong>data product</strong> — owned, contracted, consumed.
+  </div>
+  <div class="foundation-grid">
+    <div class="foundation-card">
+      <div class="fc-icon">📦</div>
+      <h3>Addressable</h3>
+      <p>Each asset has a URI — <code>s3://lake/customer_events/</code> — that producers write and consumers read. The dataset, not the job, is the contract.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🔖</div>
+      <h3>Versioned &amp; observable</h3>
+      <p>Every materialization is a tracked event: when it ran, what version, which DAG produced it, which consumers were triggered.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🧭</div>
+      <h3>Lineage by default</h3>
+      <p>Airflow knows which assets feed which DAGs. A broken upstream isn't a mystery — it's a visible edge in the graph.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">👥</div>
+      <h3>Owned by a team</h3>
+      <p>An asset is a team's promise to the rest of the org: "we keep this fresh, correct, and on schedule." A product, not a side effect.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🔁</div>
+      <h3>Composable across orgs</h3>
+      <p>Asset-driven DAGs let independent teams compose pipelines without coordinating on cron schedules or shared infrastructure.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🤖</div>
+      <h3>The AI substrate</h3>
+      <p>RAG indexes, eval datasets, feature stores, agent memory — all of them are data products. Airflow is the platform that produces them.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">17</div>
+</div>
+
+<!-- SLIDE 18: Who uses Airflow -->
+<div class="slide">
+  <div class="badge orange">Who's Running It</div>
+  <h2>Powering data and AI at every scale</h2>
+  <div class="why-label">From startups to global enterprises</div>
+  <div class="why-text">
+    From a two-person team shipping their first RAG app, to companies orchestrating
+    hundreds of thousands of tasks per day across multiple regions.
+  </div>
+  <div class="logo-grid">
+    <div class="logo-cell">Airbnb</div>
+    <div class="logo-cell">Netflix</div>
+    <div class="logo-cell">Tesla</div>
+    <div class="logo-cell">Stripe</div>
+    <div class="logo-cell">Lyft</div>
+    <div class="logo-cell">Robinhood</div>
+    <div class="logo-cell">Walmart</div>
+    <div class="logo-cell">Adobe</div>
+    <div class="logo-cell">Shopify</div>
+    <div class="logo-cell">Snap</div>
+    <div class="logo-cell">Reddit</div>
+    <div class="logo-cell">Zoom</div>
+    <div class="logo-cell">PayPal</div>
+    <div class="logo-cell">SAP</div>
+    <div class="logo-cell">NASA JPL</div>
+    <div class="logo-cell">Slack</div>
+    <div class="logo-cell">Twitch</div>
+    <div class="logo-cell more">+ 30,000 more</div>
+  </div>
+  <div class="callout green" style="margin-top: 24px;">
+    The community is the moat. Every operator, every integration, every edge case — already lived through by someone.
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">18</div>
+</div>
+
+<!-- SLIDE 19: Common use cases -->
+<div class="slide">
+  <div class="badge purple">What People Build With It</div>
+  <h2>Common use-cases, today</h2>
+  <div class="why-label">Where Airflow shows up</div>
+  <div class="why-text">
+    The same orchestrator quietly carries classic ETL, modern ML, and frontier GenAI workloads.
+  </div>
+  <div class="foundation-grid cols-2">
+    <div class="foundation-card">
+      <div class="fc-icon">🗂️</div>
+      <h3>Classic data engineering</h3>
+      <p>ETL / ELT into the warehouse · Reverse ETL into SaaS tools · Data quality and validation · BI dashboard refresh · Compliance and audit jobs.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🧠</div>
+      <h3>Machine learning</h3>
+      <p>Feature engineering · Training and evaluation runs · Model deployment and promotion · Drift detection · Scheduled retraining.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">✨</div>
+      <h3>Generative AI</h3>
+      <p>RAG ingestion and re-embedding · Eval pipelines for prompts and agents · Fine-tuning dataset curation · Multi-step agent backends.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🛠️</div>
+      <h3>Operations &amp; tooling</h3>
+      <p>Infrastructure automation · Cross-system data movement · Scheduled internal tooling · Notification and reporting workflows.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">19</div>
+</div>
+
+<!-- SLIDE 20: Architecture diagram -->
+<div class="slide">
+  <div class="badge blue">Under the Hood</div>
+  <h2>Airflow 3.0 — architecture at a glance</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    Clean component boundaries are what make Airflow scale from a laptop to thousands of workers.
+    Each piece is independently swappable, deployable, and scalable.
+  </div>
+  <div class="two-col" style="align-items: start; grid-template-columns: 1.3fr 0.7fr;">
+    <img class="arch-img"
+         src="https://airflow.apache.org/docs/apache-airflow/stable/_images/airflow-3-arch.png"
+         alt="Apache Airflow 3.0 architecture diagram" />
+    <div>
+      <h3>What each piece does</h3>
+      <ul class="caps">
+        <li><strong>API Server</strong> — the new stable front door. Serves the UI and the public REST API; no direct DB access from clients.</li>
+        <li><strong>Scheduler</strong> — decides what runs next; multi-instance HA by default.</li>
+        <li><strong>DAG Processor</strong> — parses DAG files into the metadata DB; isolated from the scheduler so bad code can't crash the scheduler.</li>
+        <li><strong>Triggerer</strong> — runs async-IO for deferrable operators; thousands of waiting tasks without burning workers.</li>
+        <li><strong>Workers</strong> — actually execute tasks via Celery, Kubernetes, Edge, or your runtime of choice.</li>
+        <li><strong>Task SDK</strong> — the stable contract between task code and Airflow; the foundation for multi-language tasks.</li>
+        <li><strong>Metadata DB</strong> — Postgres or MySQL; the single source of truth for runs, history, lineage.</li>
+      </ul>
+      <div class="callout teal" style="margin-top: 14px;">
+        <strong>Why this shape:</strong> separation of concerns + the Task SDK boundary is what unlocks multi-language tasks and remote execution in 3.x.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">20</div>
+</div>
+
+<!-- SLIDE 21: Where Airflow is going -->
+<div class="slide">
+  <div class="badge teal">Where the Community Is Heading</div>
+  <h2>Airflow, evolving for AI</h2>
+  <div class="why-label">Active workstreams</div>
+  <div class="why-text">
+    The community is deliberately reshaping Airflow around how AI systems actually get built —
+    long-running tasks, human approvals, polyglot teams, and event-driven data.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <ul class="caps">
+      <li><strong>Human-in-the-loop</strong> — first-class pause/resume so agents and humans share workflows: approvals, content review, escalation steps.</li>
+      <li><strong>AI-assisted operations</strong> — natural-language debugging, DAG authoring, and triage built on top of Airflow's metadata and logs.</li>
+      <li><strong>Multi-language tasks (AIP-108)</strong> — run <code>Java</code>, <code>Kotlin</code>, <code>Go</code>, and more alongside Python, on the same orchestrator.</li>
+      <li><strong>Event-driven scheduling</strong> — data-aware and asset-aware triggering, not just cron. Pipelines react to upstream data, not the wall clock.</li>
+      <li><strong>Task SDK</strong> — a stable, language-agnostic contract between task code and Airflow core. The foundation for everything above.</li>
+    </ul>
+    <div>
+      <div class="callout">
+        <strong>The bet:</strong> the next generation of AI products will be polyglot, partially-automated, and event-driven — and they'll need the same orchestration guarantees today's pipelines already have.
+      </div>
+      <div class="callout teal" style="margin-top: 16px;">
+        <strong>If you're building AI infra:</strong> these are the surfaces to watch — and to contribute to.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">21</div>
+</div>
+
+<!-- SLIDE 22: Section 3 Cover -->
+<div class="slide section">
+  <img class="section-logo"
+       src="https://raw.githubusercontent.com/apache/airflow/main/airflow-core/docs/img/logos/airflow_transparent.png"
+       alt="Apache Airflow logo" />
+  <div class="kicker">Part Three</div>
+  <h1>Open Source</h1>
+  <div class="subtitle">What I learned going from zero to Apache Airflow committer — and why you should contribute too.</div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">22</div>
+</div>
+
+<!-- SLIDE 23: Why contribute -->
+<div class="slide">
+  <div class="badge orange">Why You Should Contribute</div>
+  <h2>The honest case for open source</h2>
+  <div class="why-label">Not idealism — leverage</div>
+  <div class="why-text">
+    Contributing to open source is one of the highest-return uses of your engineering time
+    that isn't your current job. Here's why, plainly.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <ul class="caps">
+      <li><strong>You learn from the best.</strong> Free mentorship from world-class engineers, in public, on real code.</li>
+      <li><strong>It compounds your career.</strong> Public proof of work travels with you across every job, indefinitely.</li>
+      <li><strong>You shape the tools you use.</strong> Stop filing tickets — fix it upstream once, benefit forever.</li>
+      <li><strong>You build a global network.</strong> Contributors become collaborators, references, co-founders, and friends.</li>
+      <li><strong>You get paid in optionality.</strong> Maintainer reputation opens doors that interviews never will.</li>
+      <li><strong>It's a gift back.</strong> Every line of code you wrote today stood on someone else's open source work.</li>
+    </ul>
+    <div>
+      <div class="callout">
+        <strong>The honest catch:</strong> OSS is slow, public, and sometimes thankless. The rewards are real but they compound on a multi-year timeline — not a quarterly one.
+      </div>
+      <div class="callout green" style="margin-top: 16px;">
+        <strong>Worth it.</strong> Every committer I know would tell you the same thing.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">23</div>
+</div>
+
+<!-- SLIDE 24: What I learned -->
+<div class="slide">
+  <div class="badge green">Lessons</div>
+  <h2>What contributing actually taught me</h2>
+  <div class="why-label">Skills that transferred straight back into my day job</div>
+  <div class="why-text">
+    Open source is the highest-leverage engineering school I've found. None of these lessons
+    are unique to OSS — but OSS forces you to learn them faster, in public.
+  </div>
+  <div class="foundation-grid">
+    <div class="foundation-card">
+      <div class="fc-icon">📖</div>
+      <h3>Reading &gt; writing</h3>
+      <p>You spend 80% of OSS time reading other people's code. That's where the real upskilling happens — pattern recognition compounds.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🧪</div>
+      <h3>Tests are documentation</h3>
+      <p>A good test suite teaches you a system faster than any README. Read the tests first, then the code.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">✍️</div>
+      <h3>Async, written communication</h3>
+      <p>Clear PR descriptions and design docs are a force multiplier — at work, in OSS, and on your resume.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🔍</div>
+      <h3>Code review is a skill</h3>
+      <p>Giving and receiving review well separates senior engineers from everyone else. OSS is the gym for it.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🎯</div>
+      <h3>Scope discipline</h3>
+      <p>Small, reviewable PRs ship. Big ones rot. "Make the change small. Make it easy to review." Always.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">⏳</div>
+      <h3>Patience &amp; persistence</h3>
+      <p>Reviews take days. Designs take weeks. Reputations take months. Show up anyway — that's the whole game.</p>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">24</div>
+</div>
+
+<!-- SLIDE 25: My story -->
+<div class="slide">
+  <div class="badge blue">My Story</div>
+  <h2>From zero to Apache Airflow committer</h2>
+  <div class="why-label">No shortcuts, no special background</div>
+  <div class="why-text">
+    I didn't start contributing because I wanted to be a committer. I started because something
+    annoyed me in a tool I used every day — and the source was sitting right there.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <ul class="caps">
+      <li><strong>Started as a user.</strong> Hit a paper cut, opened the repo to see if I could fix it myself.</li>
+      <li><strong>First PR was tiny.</strong> A small documentation correction. It got merged. That hooked me.</li>
+      <li><strong>Bugs → features.</strong> Each PR taught me more of the codebase than any tutorial could.</li>
+      <li><strong>Reviews → design discussions.</strong> Slowly moved from "fix this" to "should we do this".</li>
+      <li><strong>Committer invite.</strong> Months later, after consistent contributions and reviews.</li>
+      <li><strong>The pattern:</strong> show up, ship small things, be useful to other contributors.</li>
+    </ul>
+    <div>
+      <div class="callout">
+        Becoming a committer isn't a credential to chase. It's a side effect of being consistently helpful around a project you care about.
+      </div>
+      <div class="callout green" style="margin-top: 16px;">
+        <strong>Full write-up:</strong> blog.zhu424.dev — "Becoming an Apache Airflow Committer From 0".
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">25</div>
+</div>
+
+<!-- SLIDE 26: Contributing in the AI era -->
+<div class="slide">
+  <div class="badge purple">Contributing in the AI Era</div>
+  <h2>How the workflow is actually changing</h2>
+  <div class="why-label">Why this matters</div>
+  <div class="why-text">
+    Contributing in 2026 looks nothing like 2020. The bottleneck has shifted from typing
+    code to deciding what to build and verifying what was built.
+  </div>
+  <div class="foundation-grid cols-2">
+    <div class="foundation-card">
+      <div class="fc-icon">💭</div>
+      <h3>Intention is all you need</h3>
+      <p>Natural language is the new programming language. Write the intent clearly; let the AI generate the diff. Your job is the spec — not the syntax — and the development loop is now <strong>describe → review → refine</strong>.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🔍</div>
+      <h3>You still own every line</h3>
+      <p>AI-generated doesn't mean reviewed. You're responsible for understanding what was committed — line by line, side effect by side effect. Skip this step and you ship slop.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🏛️</div>
+      <h3>Architecture is what's left</h3>
+      <p>Boilerplate, refactors, and migrations are commodity now. The remaining differentiator is system design, judgment calls, and code review — the parts an AI can't outsource for you.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">🛡️</div>
+      <h3>The AI-spam tax on OSS</h3>
+      <p>Maintainers are drowning in low-effort, AI-generated PRs and issues. The community response: <strong>auto-triage</strong> bots, AI-assisted first-pass review, and humans only seeing what survived the filter.</p>
+    </div>
+  </div>
+  <div class="callout orange" style="margin-top: 14px;">
+    <strong>The new contributor skill set:</strong> precise intent, ruthless self-review before you push, and deep respect for the maintainer's attention. Lean into the workflow — but don't outsource your judgment.
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">26</div>
+</div>
+
+<!-- SLIDE 27: How to start -->
+<div class="slide">
+  <div class="badge teal">If You're Starting Today</div>
+  <h2>How to actually take the first step</h2>
+  <div class="why-label">Concrete, in order</div>
+  <div class="why-text">
+    The biggest gap is between "I should contribute" and the first merged PR. Here's the path
+    that has worked for everyone I've watched cross it.
+  </div>
+  <div class="foundation-grid cols-2">
+    <div class="foundation-card">
+      <div class="fc-icon">1️⃣</div>
+      <h3>Pick a project you already use</h3>
+      <p>Motivation runs out fast on code you don't care about. Scratch your own itch — the first bug you hit at work is probably a great candidate.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">2️⃣</div>
+      <h3>Start ridiculously small</h3>
+      <p>Typos. Doc gaps. Missing examples. <code>good first issue</code> labels exist for a reason. Get a tiny PR merged first — momentum matters.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">3️⃣</div>
+      <h3>Read the contributing guide</h3>
+      <p>Respect the project's conventions. Reviewers' time is the scarce resource — make their job easy and they'll merge your work faster.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon">4️⃣</div>
+      <h3>Be visible and consistent</h3>
+      <p>Join the dev list / Slack. Review other people's PRs. Show up next week, and the week after. Consistency beats intensity.</p>
+    </div>
+  </div>
+  <div class="callout teal" style="margin-top: 18px;">
+    <strong>Apache Airflow specifically:</strong> <code>apache/airflow</code> on GitHub · <code>#airflow-dev</code> on the Apache Slack · weekly dev calls open to anyone.
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">27</div>
+</div>
+
+<!-- SLIDE 28: Closing quote -->
+<div class="slide quote-slide">
+  <blockquote>
+    <span class="line">Your AI is only as good as <span class="accent">your data pipeline</span>.</span><br>
+    <span class="line">Your data pipeline is only as good as <span class="accent">the people who maintain it</span>.</span>
+  </blockquote>
+  <div class="attr">— see you in the Airflow repo.</div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">28</div>
+</div>
+
+<!-- SLIDE 29: Q&A -->
+<div class="slide qna">
+  <h1>Q &amp; A</h1>
+  <div class="links" style="margin-top: 36px;">
+    <div class="label">Project</div>
+    <a href="https://airflow.apache.org">airflow.apache.org</a> &nbsp;·&nbsp;
+    <a href="https://github.com/apache/airflow">github.com/apache/airflow</a>
+  </div>
+  <div class="links" style="margin-top: 26px;">
+    <div class="label">Find me</div>
+    <a href="https://github.com/jason810496">github.com/jason810496</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/zhe-you-liu/">linkedin.com/in/zhe-you-liu</a> &nbsp;·&nbsp;
+    <a href="https://blog.zhu424.dev">blog.zhu424.dev</a>
+  </div>
+  <div class="slide-brand">Airflow · AI Era</div>
+  <div class="slide-num">29</div>
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  if (!slides.length) return;
+
+  function currentIndex() {
+    const mid = window.scrollY + window.innerHeight / 2;
+    let idx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < slides.length; i++) {
+      const rect = slides[i].getBoundingClientRect();
+      const center = rect.top + window.scrollY + rect.height / 2;
+      const dist = Math.abs(center - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        idx = i;
+      }
+    }
+    return idx;
+  }
+
+  function goTo(idx) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+      case 'PageDown':
+      case ' ':
+        e.preventDefault();
+        goTo(currentIndex() + 1);
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+      case 'PageUp':
+        e.preventDefault();
+        goTo(currentIndex() - 1);
+        break;
+      case 'Home':
+        e.preventDefault();
+        goTo(0);
+        break;
+      case 'End':
+        e.preventDefault();
+        goTo(slides.length - 1);
+        break;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
