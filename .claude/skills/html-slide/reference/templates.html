@@ -1,0 +1,636 @@
+<!--
+  html-slide skill — templates.html
+
+  One commented snippet per slide type. Copy the snippet you need into the
+  <body> of your deck, replace the placeholder content (uppercase tokens,
+  "..." ellipses, and "<!-- ... -->" comments), and renumber afterwards.
+
+  Required suffix on every slide:
+      <div class="slide-brand">DECK BRAND</div>
+      <div class="slide-num">N</div>
+  before the closing </div> of the .slide.
+
+  Icon rule: NEVER use emojis. Every iconographic anchor must be a Material
+  Symbols (Outlined) ligature name wrapped in:
+      <span class="material-symbols-outlined">ligature_name</span>
+  See SKILL.md -> "Material Symbols (no emojis)" for the loader and the
+  starter glyph list.
+-->
+
+
+<!-- ====================================================================
+     1. TITLE SLIDE
+     Opens the deck. Big square logo, eyebrow, 56-px h1, subtitle,
+     tag-pill row, speaker line with contact links.
+     ==================================================================== -->
+
+<!-- SLIDE 1: Title -->
+<div class="slide title">
+  <img class="logo"
+       src="LOGO_URL"
+       alt="DECK BRAND logo" />
+  <div class="eyebrow">CATEGORY · YYYY</div>
+  <h1>DECK TITLE</h1>
+  <div class="subtitle">
+    One- or two-sentence pitch. What's this talk about and why should the
+    audience care.
+  </div>
+  <div class="tag-row">
+    <span class="tag">Topic One</span>
+    <span class="tag">Topic Two</span>
+    <span class="tag">Topic Three</span>
+    <span class="tag">Topic Four</span>
+  </div>
+  <div class="speaker">
+    <strong>SPEAKER NAME</strong> · TITLE · AFFILIATION
+    <span class="sub">
+      <a href="https://github.com/HANDLE">github.com/HANDLE</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/HANDLE/">linkedin.com/in/HANDLE</a>
+      &nbsp;·&nbsp;
+      <a href="https://example.com">example.com</a>
+    </span>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">1</div>
+</div>
+
+
+<!-- ====================================================================
+     2. SECTION COVER (Part One / Part Two / Part Three)
+     ==================================================================== -->
+
+<!-- SLIDE 2: Section Cover -->
+<div class="slide section">
+  <img class="section-logo"
+       src="LOGO_URL"
+       alt="DECK BRAND logo" />
+  <div class="kicker">Part One</div>
+  <h1>SECTION TITLE</h1>
+  <div class="subtitle">One-sentence framing of what this part covers.</div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">2</div>
+</div>
+
+
+<!-- ====================================================================
+     3. CONTENT SLIDE — bullet list + sidebar callout
+     Default workhorse. Badge → h2 → why-label/why-text → two-col body.
+     ==================================================================== -->
+
+<!-- SLIDE 3: Content (bullets + callouts) -->
+<div class="slide">
+  <div class="badge blue">SHORT CATEGORY LABEL</div>
+  <h2>Heading with optional <em>gradient phrase</em></h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    One italic lead sentence that frames the slide for the audience.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <ul class="caps">
+      <li><strong>First point.</strong> Body of the first idea, one line if possible.</li>
+      <li><strong>Second point.</strong> Inline <code>code</code> renders in blue.</li>
+      <li><strong>Third point.</strong> Keep each bullet under two lines when you can.</li>
+      <li><strong>Fourth point.</strong> Five to seven bullets is the natural maximum.</li>
+    </ul>
+    <div>
+      <div class="callout">
+        Most important supporting idea. Bold the <strong>key noun</strong>.
+      </div>
+      <div class="callout green" style="margin-top: 16px;">
+        Optional second callout in a contrasting color.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">3</div>
+</div>
+
+
+<!-- ====================================================================
+     4. CODE + EXPLAINER SLIDE
+     pre.code-block on the left, list + callout on the right.
+     Wrap tokens by hand using span classes; there is no live highlighter.
+     Token classes: .kw .cls .fn .str .cmt .ann .num
+     ==================================================================== -->
+
+<!-- SLIDE 4: Code + explainer -->
+<div class="slide">
+  <div class="badge green">CODE LABEL</div>
+  <h2>Concept shown in code</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">
+    The point is the shape, not the syntax — frame what the audience should look for.
+  </div>
+  <div class="two-col" style="align-items: start;">
+    <pre class="code-block"><span class="kw">from</span> some.module <span class="kw">import</span> thing
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime
+
+<span class="ann">@decorator</span>(
+    schedule=<span class="str">"@daily"</span>,
+    start_date=datetime(<span class="num">2026</span>, <span class="num">1</span>, <span class="num">1</span>),
+)
+<span class="kw">def</span> <span class="fn">pipeline</span>():
+
+    <span class="ann">@task</span>
+    <span class="kw">def</span> <span class="fn">do_work</span>() -&gt; <span class="cls">list</span>[<span class="cls">str</span>]:
+        <span class="kw">return</span> [<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>]
+
+    do_work()  <span class="cmt"># trailing comment</span>
+
+pipeline()</pre>
+    <div>
+      <h3>What's going on</h3>
+      <ul class="caps">
+        <li><strong>Pattern A</strong> — one sentence on what to notice.</li>
+        <li><strong>Pattern B</strong> — another single-sentence observation.</li>
+        <li><strong>Pattern C</strong> — third take-away from the snippet.</li>
+      </ul>
+      <div class="callout teal" style="margin-top: 14px;">
+        <strong>Why it matters:</strong> tie the snippet back to the audience's job.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">4</div>
+</div>
+
+
+<!-- ====================================================================
+     5. FOUNDATION GRID — 2-up or 3-up parallel-idea cards
+     Use .cols-2 for four cards (2×2); default 3-cols for 6 cards (3×2).
+     Icons are Material Symbols ligature names — never emoji.
+     Browse names at fonts.google.com/icons.
+     ==================================================================== -->
+
+<!-- SLIDE 5: Foundation grid (2 cols × 2 rows) -->
+<div class="slide">
+  <div class="badge teal">PARALLEL IDEAS LABEL</div>
+  <h2>Four equal-weight ideas</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">Italic lead that frames why these four belong together.</div>
+  <div class="foundation-grid cols-2">
+    <div class="foundation-card">
+      <div class="fc-icon"><span class="material-symbols-outlined">inventory_2</span></div>
+      <h3>Card title one</h3>
+      <p>One short paragraph. Bold the <strong>core noun</strong> if useful. Inline <code>tokens</code> allowed.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon"><span class="material-symbols-outlined">explore</span></div>
+      <h3>Card title two</h3>
+      <p>Each card should be self-contained — the audience reads them in any order.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon"><span class="material-symbols-outlined">balance</span></div>
+      <h3>Card title three</h3>
+      <p>Keep cards to 2–3 lines of body text. If a card needs more, it probably belongs on its own slide.</p>
+    </div>
+    <div class="foundation-card">
+      <div class="fc-icon"><span class="material-symbols-outlined">shield</span></div>
+      <h3>Card title four</h3>
+      <p>Optional trailing callout below the grid if you want to land a punchline.</p>
+    </div>
+  </div>
+  <div class="callout orange" style="margin-top: 14px;">
+    <strong>The takeaway:</strong> what the four cards add up to.
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">5</div>
+</div>
+
+
+<!-- ====================================================================
+     6. STATS ROW
+     3 or 4 big numbers. Use grid-template-columns: repeat(4, 1fr); inline
+     if you need a 4-up row instead of the default 3.
+     ==================================================================== -->
+
+<!-- SLIDE 6: Stats row -->
+<div class="slide">
+  <div class="badge green">METRIC GROUP LABEL</div>
+  <h2>By the numbers</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">One italic sentence explaining what these numbers mean.</div>
+  <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="stat-card">
+      <div class="num">45k+ ★</div>
+      <div class="label">Short caption with the unit and source</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">4,300+</div>
+      <div class="label">Short caption</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">17k+</div>
+      <div class="label">Short caption</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">20M+/mo</div>
+      <div class="label">Short caption</div>
+    </div>
+  </div>
+  <div class="callout green" style="margin-top: 14px;">
+    Supporting context the numbers don't say on their own.
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">6</div>
+</div>
+
+
+<!-- ====================================================================
+     7. TIMELINE (5 horizontal milestone steps)
+     ==================================================================== -->
+
+<!-- SLIDE 7: Timeline -->
+<div class="slide">
+  <div class="badge green">TIMELINE LABEL</div>
+  <h2>From YEAR-A to YEAR-Z</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">One italic sentence on why the arc matters.</div>
+  <div class="timeline">
+    <div class="t-step">
+      <div class="t-year">YEAR</div>
+      <div class="t-what"><strong>Bold subject.</strong> One-line explanation.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">YEAR</div>
+      <div class="t-what"><strong>Subject.</strong> Explanation.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">YEAR</div>
+      <div class="t-what"><strong>Subject.</strong> Explanation.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">YEAR</div>
+      <div class="t-what"><strong>Subject.</strong> Explanation.</div>
+    </div>
+    <div class="t-step">
+      <div class="t-year">YEAR</div>
+      <div class="t-what"><strong>Subject.</strong> Explanation.</div>
+    </div>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">7</div>
+</div>
+
+
+<!-- ====================================================================
+     8. LOGO GRID (6-wide cells, optional "+ N more" highlight cell)
+     ==================================================================== -->
+
+<!-- SLIDE 8: Logo grid -->
+<div class="slide">
+  <div class="badge orange">SOCIAL PROOF LABEL</div>
+  <h2>Who's running this</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">One italic line of framing.</div>
+  <div class="logo-grid">
+    <div class="logo-cell">Name 1</div>
+    <div class="logo-cell">Name 2</div>
+    <div class="logo-cell">Name 3</div>
+    <div class="logo-cell">Name 4</div>
+    <div class="logo-cell">Name 5</div>
+    <div class="logo-cell">Name 6</div>
+    <div class="logo-cell">Name 7</div>
+    <div class="logo-cell">Name 8</div>
+    <div class="logo-cell">Name 9</div>
+    <div class="logo-cell">Name 10</div>
+    <div class="logo-cell">Name 11</div>
+    <div class="logo-cell more">+ N more</div>
+  </div>
+  <div class="callout green" style="margin-top: 14px;">Closing punchline.</div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">8</div>
+</div>
+
+
+<!-- ====================================================================
+     9. VENDOR PILLS + RISKS (two-col mixed)
+     Pill list on one side, bullet-list risk discussion on the other.
+     ==================================================================== -->
+
+<!-- SLIDE 9: Vendor pills -->
+<div class="slide">
+  <div class="badge gray">META / GOVERNANCE LABEL</div>
+  <h2>Heading with optional <em>highlight</em></h2>
+  <div class="why-label">Why this matters</div>
+  <div class="why-text">Italic lead.</div>
+  <div class="two-col" style="align-items: start;">
+    <div>
+      <h3>Group A</h3>
+      <div class="vendor-pills">
+        <span>Entity 1</span><span>Entity 2</span><span>Entity 3</span>
+        <span>Entity 4</span><span>Entity 5</span><span>Entity 6</span>
+      </div>
+      <h3 style="margin-top: 22px;">Group B</h3>
+      <div class="vendor-pills">
+        <span>Name</span><span>Name</span><span>Name</span>
+        <span>Name</span><span>Name</span><span>+ N more</span>
+      </div>
+      <div class="callout green" style="margin-top: 20px;">
+        <strong>Bold lead-in:</strong> closing point.
+      </div>
+    </div>
+    <div>
+      <h3>Right column heading</h3>
+      <ul class="caps">
+        <li><strong>Risk one.</strong> Why it matters.</li>
+        <li><strong>Risk two.</strong> Why it matters.</li>
+        <li><strong>Risk three.</strong> Why it matters.</li>
+        <li><strong>Risk four.</strong> Why it matters.</li>
+      </ul>
+      <div class="callout orange" style="margin-top: 14px;">
+        <strong>Bold framing:</strong> the warning the audience should leave with.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">9</div>
+</div>
+
+
+<!-- ====================================================================
+     10. ARCHITECTURE / IMAGE + BULLETS
+     Two-col with an .arch-img on one side and an annotated bullet list
+     on the other. Use grid-template-columns: 1.3fr 0.7fr; to favor the
+     image, or even split with .even.
+     ==================================================================== -->
+
+<!-- SLIDE 10: Architecture image -->
+<div class="slide">
+  <div class="badge blue">UNDER-THE-HOOD LABEL</div>
+  <h2>System architecture at a glance</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">One italic sentence on what the diagram reveals.</div>
+  <div class="two-col" style="align-items: start; grid-template-columns: 1.3fr 0.7fr;">
+    <img class="arch-img"
+         src="DIAGRAM_URL"
+         alt="Architecture diagram" />
+    <div>
+      <h3>What each piece does</h3>
+      <ul class="caps">
+        <li><strong>Component A</strong> — one-line role.</li>
+        <li><strong>Component B</strong> — one-line role.</li>
+        <li><strong>Component C</strong> — one-line role.</li>
+        <li><strong>Component D</strong> — one-line role.</li>
+        <li><strong>Component E</strong> — one-line role.</li>
+      </ul>
+      <div class="callout teal" style="margin-top: 14px;">
+        <strong>Why this shape:</strong> the design principle that ties components together.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">10</div>
+</div>
+
+
+<!-- ====================================================================
+     11. UI MOCKUP GRID (Grid / Graph / Gantt / Logs)
+     Pure-CSS recreation of an application UI in four mini windows.
+     IMPORTANT — the SVG inside graph-mock must use width="100%" height="100%"
+     with NO viewBox/preserveAspectRatio so path coords are CSS pixels and
+     align with the absolutely-positioned node divs.
+     ==================================================================== -->
+
+<!-- SLIDE 11: UI mockups -->
+<div class="slide">
+  <div class="badge teal">UI / SCREENSHOT LABEL</div>
+  <h2>One pane of glass for every run</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">Italic lead.</div>
+  <div class="ui-grid">
+
+    <!-- Grid view -->
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Grid View · all items · last window</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body">
+        <div class="grid-mock">
+          <div class="gm-name">row_one</div>
+          <div class="gm-runs">
+            <span class="s"></span><span class="s"></span><span class="s"></span><span class="f"></span>
+            <span class="s"></span><span class="s"></span><span class="r"></span><span class="u"></span>
+          </div>
+          <div class="gm-name">row_two</div>
+          <div class="gm-runs">
+            <span class="s"></span><span class="s"></span><span class="q"></span><span class="s"></span>
+            <span class="k"></span><span class="s"></span><span class="s"></span><span class="r"></span>
+          </div>
+        </div>
+        <div class="ui-legend">
+          <div class="lg"><i style="background:#22c55e"></i>success</div>
+          <div class="lg"><i style="background:#3b82f6"></i>running</div>
+          <div class="lg"><i style="background:#fbbf24"></i>queued</div>
+          <div class="lg"><i style="background:#ef4444"></i>failed</div>
+          <div class="lg"><i style="background:#d1d5db"></i>skipped</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graph view (SVG arrows + absolutely-positioned node boxes) -->
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Graph View · pipeline · timestamp</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body">
+        <div class="graph-mock">
+          <svg width="100%" height="100%">
+            <defs>
+              <marker id="arr-X" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af" />
+              </marker>
+            </defs>
+            <!-- Coordinates are in CSS pixels and must hit the node edges.
+                 Approximation: source (node.left + node_width, node.top + ~12) -->
+            <path d="M 102,42 L 173,42"  stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr-X)" />
+            <path d="M 102,42 L 173,102" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr-X)" />
+            <path d="M 237,42 L 358,72"  stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr-X)" />
+            <path d="M 286,102 L 358,72" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arr-X)" />
+          </svg>
+          <div class="node s" style="left: 8px; top: 30px;">task_a</div>
+          <div class="node s" style="left: 178px; top: 30px;">task_b</div>
+          <div class="node s" style="left: 178px; top: 90px;">task_c</div>
+          <div class="node r" style="left: 362px; top: 60px;">task_d</div>
+        </div>
+        <p style="margin-top: 10px; font-size: 13px; color: #6b7280;">Click any node → logs, retries, lineage.</p>
+      </div>
+    </div>
+
+    <!-- Gantt view -->
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Gantt View · per-step durations</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body">
+        <div class="gantt-mock">
+          <div class="row"><div class="gname">step_one</div><div class="track"><div class="bar" style="left:2%; width:18%"></div></div></div>
+          <div class="row"><div class="gname">step_two</div><div class="track"><div class="bar" style="left:20%; width:22%"></div></div></div>
+          <div class="row"><div class="gname">step_three</div><div class="track"><div class="bar" style="left:42%; width:46%"></div></div></div>
+          <div class="row"><div class="gname">step_four</div><div class="track"><div class="bar q" style="left:88%; width:8%"></div></div></div>
+        </div>
+        <p style="margin-top: 8px; font-size: 11px; color: #6b7280;">Spot bottlenecks at a glance.</p>
+      </div>
+    </div>
+
+    <!-- Logs view -->
+    <div class="ui-mockup">
+      <div class="ui-bar">
+        <span>Logs · task_d · attempt 2 of 3</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ui-body" style="padding: 8px;">
+        <div class="logs-mock">
+          <div><span class="ts">14:02:01</span> <span class="lvl-i">INFO</span> Starting attempt 2 of 3</div>
+          <div><span class="ts">14:02:02</span> <span class="lvl-i">INFO</span> Loaded inputs from upstream</div>
+          <div><span class="ts">14:02:18</span> <span class="lvl-w">WARN</span> Transient API error · backing off</div>
+          <div><span class="ts">14:02:22</span> <span class="lvl-i">INFO</span> Resumed processing</div>
+          <div><span class="ts">14:02:47</span> <span class="lvl-i">INFO</span> Wrote outputs · 1,284 records</div>
+          <div><span class="ts">14:02:48</span> <span class="lvl-i">INFO</span> Marking task SUCCESS · duration=46.7s</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">11</div>
+</div>
+
+
+<!-- ====================================================================
+     12. FLOW GRAPH (producer -> resource -> consumer)
+     Generic node-and-edge diagram with SVG arrows. Same SVG rule:
+     no viewBox / preserveAspectRatio. Use .flow-node.process (blue)
+     for steps/services/jobs and .flow-node.data (teal) for
+     data/files/artifacts/resources. Right column widened
+     (0.85fr / 1.15fr) so the graph has room.
+     ==================================================================== -->
+
+<!-- SLIDE 12: Flow graph -->
+<div class="slide">
+  <div class="badge teal">SECTION LABEL</div>
+  <h2>How the pieces connect — <em>events</em> drive the next step</h2>
+  <div class="why-label">Why</div>
+  <div class="why-text">Italic lead framing the diagram.</div>
+  <div class="two-col" style="align-items: start; grid-template-columns: 0.85fr 1.15fr;">
+    <pre class="code-block"><span class="kw">def</span> <span class="fn">producer_one</span>():
+    out = compute(...)
+    publish(<span class="str">"event-A"</span>, out)
+
+<span class="kw">def</span> <span class="fn">consumer_one</span>():
+    <span class="ann">@on</span>(<span class="str">"event-A"</span>)
+    <span class="kw">def</span> <span class="fn">handle</span>(payload):
+        ...
+
+<span class="kw">def</span> <span class="fn">consumer_two</span>():
+    <span class="ann">@on</span>(<span class="str">"event-A"</span>)
+    <span class="kw">def</span> <span class="fn">handle</span>(payload):
+        ...</pre>
+    <div>
+      <div class="flow-graph">
+        <svg width="100%" height="100%">
+          <defs>
+            <marker id="arr-Y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#00C7B7" />
+            </marker>
+          </defs>
+          <path d="M 162,48 L 218,106"  stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr-Y)" />
+          <path d="M 92,178  L 218,122" stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr-Y)" />
+          <path d="M 362,106 L 398,48"  stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr-Y)" />
+          <path d="M 362,122 L 398,178" stroke="#00C7B7" stroke-width="2" fill="none" marker-end="url(#arr-Y)" />
+        </svg>
+        <div class="flow-node process" style="left: 10px; top: 24px;">
+          <span class="flow-label">Process</span>producer_one
+        </div>
+        <div class="flow-node process" style="left: 10px; top: 154px;">
+          <span class="flow-label">Process</span>producer_two
+        </div>
+        <div class="flow-node data" style="left: 220px; top: 89px;">
+          <span class="flow-label">Resource</span>event-A
+        </div>
+        <div class="flow-node process" style="left: 400px; top: 24px;">
+          <span class="flow-label">Process</span>consumer_one
+        </div>
+        <div class="flow-node process" style="left: 400px; top: 154px;">
+          <span class="flow-label">Process</span>consumer_two
+        </div>
+      </div>
+      <div class="callout teal" style="margin-top: 14px;">
+        Downstream consumers fire <strong>only when</strong> the upstream resource changes.
+      </div>
+    </div>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">12</div>
+</div>
+
+
+<!-- ====================================================================
+     13. INLINE LOGO + H2 (use on a content slide that should re-brand)
+     Show the deck logo next to the h2.
+     ==================================================================== -->
+
+<!-- SLIDE 13: Content with inline logo -->
+<div class="slide">
+  <div class="badge green">LABEL</div>
+  <div class="h2-with-logo">
+    <img class="inline-logo"
+         src="LOGO_URL"
+         alt="DECK BRAND logo" />
+    <h2>Heading next to the logo</h2>
+  </div>
+  <div class="why-label">Why</div>
+  <div class="why-text">Italic lead.</div>
+  <!-- body: foundation-grid, two-col, etc -->
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">13</div>
+</div>
+
+
+<!-- ====================================================================
+     14. CLOSING QUOTE
+     Big centered statement. Wrap each visual line in <span class="line">
+     so it never breaks mid-thought. Use <span class="accent"> for gradient.
+     ==================================================================== -->
+
+<!-- SLIDE 14: Closing quote -->
+<div class="slide quote-slide">
+  <blockquote>
+    <span class="line">First line of the quote, with an <span class="accent">accent phrase</span>.</span><br>
+    <span class="line">Second line of the quote, with another <span class="accent">accent phrase</span>.</span>
+  </blockquote>
+  <div class="attr">— attribution line.</div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">14</div>
+</div>
+
+
+<!-- ====================================================================
+     15. Q&A
+     Giant gradient "Q & A" wordmark + grouped link sections.
+     ==================================================================== -->
+
+<!-- SLIDE 15: Q&A -->
+<div class="slide qna">
+  <h1>Q &amp; A</h1>
+  <div class="links" style="margin-top: 36px;">
+    <div class="label">Project</div>
+    <a href="https://example.com">primary-link.example.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://example.com/repo">github.com/org/repo</a>
+  </div>
+  <div class="links" style="margin-top: 26px;">
+    <div class="label">Find me</div>
+    <a href="https://github.com/HANDLE">github.com/HANDLE</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/HANDLE/">linkedin.com/in/HANDLE</a>
+    &nbsp;·&nbsp;
+    <a href="https://example.com">example.com</a>
+  </div>
+  <div class="slide-brand">DECK BRAND</div>
+  <div class="slide-num">15</div>
+</div>
