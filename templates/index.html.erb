@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<%= h(site["description"]) %>">
+    <title><%= h(site["title"]) %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0,0&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/site.css">
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#presentations">Skip to presentations</a>
+
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="<%= h(site["title"]) %> home">
+          <span class="brand-mark material-symbols-outlined" aria-hidden="true"><%= h(site["icon"]) %></span>
+          <strong class="brand-title"><%= h(site["title"]) %></strong>
+        </a>
+
+        <div class="nav-links">
+          <% navigation.each do |link| %>
+            <a class="nav-link" href="<%= h(link["url"]) %>" target="_blank" rel="noopener noreferrer" aria-label="<%= h(link["label"]) %>">
+              <% if link["icon"] == "linkedin" %>
+                <span class="linkedin-logo" aria-hidden="true">in</span>
+              <% elsif (logo_url = brand_icon_url(link["icon"])) %>
+                <img class="nav-brand-logo" src="<%= h(logo_url) %>" alt="" width="18" height="18">
+              <% else %>
+                <span class="material-symbols-outlined" aria-hidden="true"><%= h(link["icon"]) %></span>
+              <% end %>
+              <span class="nav-label"><%= h(link["label"]) %></span>
+            </a>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <header class="site-header">
+      <div class="hero">
+        <h1><%= h(site["heading"]) %></h1>
+        <p class="hero-description"><%= h(site["description"]) %></p>
+        <a class="hero-link" href="#presentations">
+          Browse <%= slides.length %> presentation<%= slides.length == 1 ? "" : "s" %>
+          <span class="material-symbols-outlined" aria-hidden="true">south</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="presentations" class="library">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Presentation library</p>
+          <h2>Explore the talks</h2>
+        </div>
+        <p class="section-count"><%= slides.length %> deck<%= slides.length == 1 ? "" : "s" %></p>
+      </div>
+
+      <div class="deck-grid">
+        <% slides.each do |slide| %>
+          <article class="deck-card">
+            <div class="card-content">
+              <% unless slide["tags"].empty? %>
+                <div class="card-labels">
+                  <ul class="tag-list" aria-label="Topics">
+                    <% slide["tags"].each do |tag| %>
+                      <li><%= h(tag) %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              <% end %>
+
+              <h3><a href="<%= file_href(slide["deployed_file"]) %>"><%= h(slide["title"]) %></a></h3>
+
+              <% if slide["description"] %>
+                <p class="deck-description"><%= h(slide["description"]) %></p>
+              <% end %>
+
+              <% unless slide["metadata"].empty? %>
+                <dl class="metadata">
+                  <% slide["metadata"].each do |label, value| %>
+                    <div>
+                      <dt><%= h(label) %></dt>
+                      <dd><%= h(value) %></dd>
+                    </div>
+                  <% end %>
+                </dl>
+              <% end %>
+            </div>
+
+            <div class="card-actions">
+              <a class="button primary" href="<%= file_href(slide["deployed_file"]) %>">
+                <%= h(slide["link_label"]) %>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </a>
+              <% unless slide["links"].empty? %>
+                <div class="external-links" aria-label="Related links">
+                <% slide["links"].each do |link| %>
+                  <a class="icon-button <%= link["icon"] == "smart_display" ? "youtube" : "external" %>" href="<%= h(link["url"]) %>" target="_blank" rel="noopener noreferrer" aria-label="<%= h(link["label"]) %>" title="<%= h(link["label"]) %>">
+                    <span class="material-symbols-outlined" aria-hidden="true"><%= h(link["icon"]) %></span>
+                  </a>
+                <% end %>
+                </div>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </main>
+
+    <footer>
+      <p>Talks and slides by <%= h(site["owner"]) %>.</p>
+      <a href="#top">
+        Back to top
+        <span class="material-symbols-outlined" aria-hidden="true">north</span>
+      </a>
+    </footer>
+  </body>
+</html>

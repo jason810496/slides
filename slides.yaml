@@ -1,0 +1,113 @@
+site:
+  title: "Jason(Zhe-You) Liu's Talks"
+  owner: "Jason(Zhe-You) Liu"
+  icon: co_present
+  heading: Talks & presentations
+  description: A library of talks about Apache Airflow, Open Source, and building reliable software in the AI era.
+
+navigation:
+  - label: Blog
+    url: https://blog.zhu424.dev/
+    icon: article
+  - label: GitHub
+    url: https://github.com/jason810496
+    icon: github
+  - label: LinkedIn
+    url: http://linkedin.com/in/zhe-you-liu
+    icon: linkedin
+
+slides:
+  - file: 2026-05-20-apache-airflow-and-oss-in-ai-era.html
+    title: Apache Airflow and Open Source in the AI Era
+    description: Why open source still matters—and how Apache Airflow can thrive in an AI-shaped era.
+    tags:
+      - Apache Airflow
+      - Open Source
+      - AI
+    metadata:
+      Published: May 20, 2026
+    link_label: View presentation
+
+  - file: 2026-09-01-from-jar-to-dag-running-java-tasks-natively-with-the-airflow-java-sdk.pdf
+    title: "From JAR to Dag: Running Java Tasks Natively with the Airflow Java SDK"
+    description: Explore the Java SDK and the broader effort to bring Apache Airflow to the JVM ecosystem, Go, and TypeScript. Imagine authoring entire Airflow workflows in the language that best fits your team—not just Python.
+    tags:
+      - Apache Airflow
+      - Airflow Summit 2026
+      - Java
+    metadata:
+      Event: Airflow Summit 2026
+      Published: September 1, 2026
+    link_label: Open slide deck
+
+  - file: 2026-09-01-taming-ai-workloads-in-apache-airflow.pdf
+    title: Taming AI Workloads in Apache Airflow
+    description: Patterns for orchestrating resource-intensive AI workloads reliably with Apache Airflow.
+    tags:
+      - Apache Airflow
+      - Airflow Summit 2026
+      - AI
+    metadata:
+      Event: Airflow Summit 2026
+      Published: September 1, 2026
+    link_label: Open slide deck
+
+  - file: 2025-10-07-becoming-an-apache-airflow-committer-from-0.pdf
+    title: Becoming an Apache Airflow Committer From 0
+    description: A practical look at the journey from first contribution to becoming an Apache Airflow committer.
+    tags:
+      - Apache Airflow
+      - Apache Community Over Code NA 2025
+      - Open Source
+      - Community
+    metadata:
+      Event: Apache Community Over Code NA 2025
+      Published: October 7, 2025
+      Slides: 34
+    link_label: Open slide deck
+    links:
+      - label: View conference website
+        url: https://communityovercode.apache.org/events/minneapolis-2025
+        icon: language
+      - label: Watch on YouTube
+        url: https://www.youtube.com/watch?v=PWWj-pdIgsk
+        icon: smart_display
+
+  - file: "Community Over Code 2025 NA - Becoming an Apache Airflow  Committer from 0.pdf"
+    slug: 2025-09-11-becoming-an-apache-airflow-committer-from-0-community-over-code-na.pdf
+    title: Becoming an Apache Airflow Committer From 0 — Community Over Code NA
+    description: The Community Over Code NA edition of the journey from first contribution to becoming an Apache Airflow committer.
+    tags:
+      - Apache Airflow
+      - Apache Community Over Code NA 2025
+      - Open Source
+      - Community
+    metadata:
+      Event: Apache Community Over Code NA 2025
+      Presented: September 11, 2025
+      Slides: 56
+    link_label: Open slide deck
+    links:
+      - label: View conference website
+        url: https://communityovercode.apache.org/events/minneapolis-2025
+        icon: language
+
+  - file: "2025-08-09從 0 成為 Apache Airflow Committer.pdf"
+    slug: 2025-08-09-becoming-an-apache-airflow-committer-from-0-mandarin.pdf
+    title: 從 0 成為 Apache Airflow Committer
+    description: A Mandarin-language edition about the journey from first contribution to becoming an Apache Airflow committer.
+    tags:
+      - Apache Airflow
+      - COSCUP 2025
+      - Mandarin
+      - Open Source
+    metadata:
+      Event: COSCUP 2025
+      Presented: August 9, 2025
+      Language: Mandarin
+      Slides: 56
+    link_label: Open slide deck
+    links:
+      - label: View COSCUP speaker page
+        url: https://pretalx.coscup.org/coscup-2025/speaker/B7B7ZY/
+        icon: language

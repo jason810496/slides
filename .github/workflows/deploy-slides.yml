@@ -18,36 +18,7 @@ jobs:
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
 
       - name: Prepare Pages artifact
-        shell: bash
-        run: |
-          mkdir -p site
-          touch site/.nojekyll
-
-          shopt -s nullglob
-          slides=(./*.html)
-
-          if [ ${#slides[@]} -eq 0 ]; then
-            echo "No root-level .html slides found." >&2
-            exit 1
-          fi
-
-          cp "${slides[@]}" site/
-
-          if [ ${#slides[@]} -eq 1 ]; then
-            cp "${slides[0]}" site/index.html
-          else
-            {
-              printf '<!doctype html>\n'
-              printf '<html lang="en">\n'
-              printf '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Slides</title></head>\n'
-              printf '<body><h1>Slides</h1><ul>\n'
-              for slide in "${slides[@]}"; do
-                file="${slide#./}"
-                printf '<li><a href="%s">%s</a></li>\n' "$file" "$file"
-              done
-              printf '</ul></body></html>\n'
-            } > site/index.html
-          fi
+        run: bash ./scripts/build-site.sh
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
