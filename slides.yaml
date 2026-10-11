@@ -17,6 +17,21 @@ navigation:
     icon: linkedin
 
 slides:
+  - file: 2026-10-11-Airflow-Beyond-Python-New-Languages-for-Tasks-and-Workflows.pdf
+    title: "Airflow Beyond Python: New Languages for Tasks and Workflows"
+    description: Author entire Airflow Dags in Go, TypeScript, or Java, without Python at all. A tour of the Airflow Language SDKs, from side-by-side syntax to how the SDK runtime runs Dag processing and task execution.
+    tags:
+      - Apache Airflow
+      - Apache Community Over Code EU 2026
+      - Airflow Language SDK
+      - TypeScript
+      - Go
+      - Java
+    metadata:
+      Event: Apache Community Over Code EU 2026
+      Presented: October 11, 2026
+    link_label: Open slide deck
+
   - file: 2026-05-20-apache-airflow-and-oss-in-ai-era.html
     title: Apache Airflow and Open Source in the AI Era
     description: Why open source still matters—and how Apache Airflow can thrive in an AI-shaped era.
